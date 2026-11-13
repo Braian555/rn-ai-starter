@@ -1,0 +1,12 @@
+---
+description: UI components, NativeWind styling, theming, accessibility, i18n strings
+globs: "src/**/components/**/*.tsx,src/shared/ui/**/*.tsx,app/**/*.tsx"
+alwaysApply: false
+---
+
+- Function components and hooks only; keep components presentational, move logic into hooks.
+- Style with NativeWind `className`; use theme tokens and `dark:` variants. Never hard-code colors.
+- Reuse `src/shared/ui` primitives before creating new ones.
+- Interactive elements need `accessibilityRole` and `accessibilityLabel`; touch targets >= 44pt.
+- No hard-coded user-facing strings: use `t('feature.key')` from `react-i18next` and add the key to every locale file.
+- Handle loading, empty and error states.

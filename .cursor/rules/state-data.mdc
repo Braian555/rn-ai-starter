@@ -1,0 +1,12 @@
+---
+description: Server state (TanStack Query), client state (Zustand), API layer, zod validation
+globs: "src/**/api/**,src/**/store/**,src/**/hooks/**,src/shared/lib/**"
+alwaysApply: false
+---
+
+- Server data -> TanStack Query. Define typed query-key factories in the feature `api/` folder. Never mirror server data in Zustand.
+- Client/UI state -> Zustand slice in the feature `store/`; consume with selectors.
+- Every API function parses its response with a zod schema and returns the inferred type.
+- Expose feature hooks (`useThings`, `useCreateThing`) from `hooks/`; components never call the API client directly.
+- Mutations invalidate or update the relevant query keys.
+- Store tokens only in `expo-secure-store`.

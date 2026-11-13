@@ -1,0 +1,11 @@
+---
+description: Security rules for secrets, storage, logging and input validation
+alwaysApply: true
+---
+
+- Never commit secrets, keys or `.env` files. Only `EXPO_PUBLIC_*` variables reach the client, and they are public; read them via `src/shared/config`.
+- Store tokens with `expo-secure-store`, never AsyncStorage or plain files.
+- Never log tokens, passwords or PII.
+- Validate all untrusted input (forms, deep links, route params, API responses) with zod.
+- Use HTTPS only; no disabling of certificate checks.
+- Add dependencies sparingly and prefer well-maintained packages.

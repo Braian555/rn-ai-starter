@@ -1,0 +1,26 @@
+export const en = {
+  common: { appName: 'RN AI Starter', loading: 'Loading…' },
+  auth: {
+    title: 'Welcome back',
+    subtitle: 'Sign in to continue',
+    email: 'Email',
+    password: 'Password',
+    submit: 'Sign in',
+    hint: 'Demo: any valid email and a password with 6+ characters.',
+    errors: {
+      emailInvalid: 'Enter a valid email',
+      passwordShort: 'Password must be at least 6 characters',
+      generic: 'Could not sign in. Try again.',
+    },
+  },
+  home: { title: 'Home', greeting: 'Hello, {{name}}!', body: 'Your app starts here.' },
+  settings: {
+    title: 'Settings',
+    theme: 'Theme',
+    language: 'Language',
+    signOut: 'Sign out',
+    themes: { system: 'System', light: 'Light', dark: 'Dark' },
+  },
+};
+
+export type Translation = typeof en;

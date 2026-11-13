@@ -1,0 +1,145 @@
+#!/usr/bin/env node
+/* eslint-disable no-console */
+/**
+ * sync-ai-config — keep AI tool adapters in sync with the canonical `.agents/` directory.
+ *
+ * Canonical sources:
+ *   .agents/skills/  ->  .claude/skills, .cursor/skills
+ *   .agents/agents/  ->  .claude/agents, .cursor/agents
+ *
+ * Default mode creates relative symlinks (macOS/Linux, Git for Windows w/ symlinks).
+ * Use --copy for environments without symlink support (files are copied instead).
+ *
+ * Usage:
+ *   scripts/sync-ai-config            sync (symlinks)
+ *   scripts/sync-ai-config --copy     sync by copying
+ *   scripts/sync-ai-config --check    verify only; exit 1 if out of sync (CI friendly)
+ *   scripts/sync-ai-config --help
+ *
+ * No dependencies; Node >= 18.
+ */
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const MAPPINGS = [
+  { source: '.agents/skills', targets: ['.claude/skills', '.cursor/skills'] },
+  { source: '.agents/agents', targets: ['.claude/agents', '.cursor/agents'] },
+];
+
+const args = new Set(process.argv.slice(2));
+if (args.has('--help') || args.has('-h')) {
+  console.log(
+    fs
+      .readFileSync(__filename, 'utf8')
+      .split('*/')[0]
+      .replace(/^#!.*\n/, ''),
+  );
+  process.exit(0);
+}
+const CHECK = args.has('--check');
+const COPY = args.has('--copy');
+
+let problems = 0;
+const log = (msg) => console.log(msg);
+
+function isSymlinkTo(target, expectedAbs) {
+  try {
+    if (!fs.lstatSync(target).isSymbolicLink()) return false;
+    return path.resolve(path.dirname(target), fs.readlinkSync(target)) === expectedAbs;
+  } catch {
+    return false;
+  }
+}
+
+function listFiles(dir, base = dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...listFiles(full, base));
+    else out.push(path.relative(base, full));
+  }
+  return out.sort();
+}
+
+function sameTree(a, b) {
+  if (!fs.existsSync(b) || fs.lstatSync(b).isSymbolicLink()) return false;
+  const fa = listFiles(a);
+  const fb = listFiles(b);
+  if (fa.join('\n') !== fb.join('\n')) return false;
+  return fa.every((f) => fs.readFileSync(path.join(a, f)).equals(fs.readFileSync(path.join(b, f))));
+}
+
+function remove(p) {
+  fs.rmSync(p, { recursive: true, force: true });
+}
+
+function validateSkills(srcAbs) {
+  for (const entry of fs.readdirSync(srcAbs, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const file = path.join(srcAbs, entry.name, 'SKILL.md');
+    if (!fs.existsSync(file)) {
+      console.error(`✗ ${path.relative(ROOT, file)} is missing`);
+      problems++;
+      continue;
+    }
+    const fm = /^---\n([\s\S]*?)\n---/.exec(fs.readFileSync(file, 'utf8'));
+    const name = fm && /^name:\s*(.+)$/m.exec(fm[1]);
+    const desc = fm && /^description:\s*(.+)$/m.exec(fm[1]);
+    if (!name || !desc) {
+      console.error(`✗ ${path.relative(ROOT, file)}: frontmatter needs "name" and "description"`);
+      problems++;
+    } else if (name[1].trim() !== entry.name) {
+      console.error(
+        `✗ ${path.relative(ROOT, file)}: name "${name[1].trim()}" must match folder "${entry.name}"`,
+      );
+      problems++;
+    }
+  }
+}
+
+for (const { source, targets } of MAPPINGS) {
+  const srcAbs = path.join(ROOT, source);
+  if (!fs.existsSync(srcAbs)) {
+    console.error(`✗ Missing canonical directory: ${source}`);
+    problems++;
+    continue;
+  }
+  if (source.endsWith('skills')) validateSkills(srcAbs);
+
+  for (const t of targets) {
+    const tAbs = path.join(ROOT, t);
+    const ok = COPY
+      ? sameTree(srcAbs, tAbs) || isSymlinkTo(tAbs, srcAbs)
+      : isSymlinkTo(tAbs, srcAbs);
+
+    if (ok) {
+      log(`✓ ${t} is up to date`);
+      continue;
+    }
+    if (CHECK) {
+      console.error(`✗ ${t} is out of sync with ${source} (run scripts/sync-ai-config)`);
+      problems++;
+      continue;
+    }
+
+    fs.mkdirSync(path.dirname(tAbs), { recursive: true });
+    remove(tAbs);
+    if (COPY) {
+      fs.cpSync(srcAbs, tAbs, { recursive: true });
+      log(`⟳ ${t} copied from ${source}`);
+    } else {
+      const rel = path.relative(path.dirname(tAbs), srcAbs);
+      fs.symlinkSync(rel, tAbs, 'dir');
+      log(`⟳ ${t} -> ${rel}`);
+    }
+  }
+}
+
+if (problems > 0) {
+  console.error(`\n${problems} problem(s) found.`);
+  process.exit(1);
+}
+log('\nAI config is in sync.');

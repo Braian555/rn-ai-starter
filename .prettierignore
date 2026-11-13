@@ -1,0 +1,11 @@
+node_modules
+.expo
+dist
+ios
+android
+coverage
+package-lock.json
+*.md
+.agents
+.claude
+.cursor

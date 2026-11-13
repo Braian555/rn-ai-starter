@@ -1,0 +1,13 @@
+---
+description: TypeScript conventions
+globs: "**/*.ts,**/*.tsx"
+alwaysApply: false
+---
+
+- `strict` mode. No `any`; use `unknown` and narrow, or parse with zod.
+- Infer types from zod schemas with `z.infer`.
+- No `@ts-ignore`; `@ts-expect-error` only with an explanatory comment.
+- Named exports; default exports only for Expo Router route files.
+- Naming: all files `kebab-case` (`login-form.tsx`, `use-login.ts`, `query-client.ts`); exports stay PascalCase/camelCase.
+- Prefer `type` aliases; `interface` for extendable contracts.
+- Use the `@/` path alias.

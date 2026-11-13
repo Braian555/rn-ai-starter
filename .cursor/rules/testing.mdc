@@ -1,0 +1,13 @@
+---
+description: Testing conventions (Jest, React Native Testing Library, Maestro)
+globs: "**/__tests__/**,**/*.test.ts,**/*.test.tsx,.maestro/**"
+alwaysApply: false
+---
+
+- Jest + React Native Testing Library. Query by role/text/label, not by implementation details.
+- Tests live in `src/features/<feature>/__tests__/`.
+- Mock at the API layer (functions in `api/`), not deep inside libraries.
+- Wrap hooks/components using TanStack Query in a fresh `QueryClientProvider` with `retry: false`.
+- Reset Zustand stores between tests.
+- Every new behavior and bug fix gets a test. Critical journeys get a Maestro flow in `.maestro/`.
+- Run `npm run test` (or `npm run check`) before finishing.

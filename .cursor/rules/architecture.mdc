@@ -1,0 +1,14 @@
+---
+description: Project architecture and folder boundaries (features, shared, app routes)
+alwaysApply: true
+---
+
+Follow [AGENTS.md](mdc:AGENTS.md) — it is the source of truth.
+
+- `app/` = Expo Router routes only; thin wrappers that render feature screens.
+- `src/features/<feature>/{components,hooks,api,store,__tests__}` + public `index.ts`.
+- `src/shared/{ui,hooks,lib,config,i18n,theme}`; shared never imports from features.
+- Features never import another feature's internals; go through `shared` or the public `index.ts`.
+- Use the `@/` alias; avoid deep relative imports.
+- Before finishing run `npm run check`.
+- Task playbooks: `.agents/skills/`.

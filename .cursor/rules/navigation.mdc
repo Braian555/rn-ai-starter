@@ -1,0 +1,11 @@
+---
+description: Expo Router navigation and route files
+globs: "app/**/*.tsx,app/**/*.ts"
+alwaysApply: false
+---
+
+- Routes in `app/` are thin: import a screen from `@/features/<feature>` and render it. No fetching or business logic.
+- Groups: `(auth)` for unauthenticated flows, `(tabs)` for the main app; auth gating lives in the root `_layout`.
+- Use typed routes: `<Link href="...">`, `router.push`, `useLocalSearchParams<{ id: string }>()`.
+- Route files use default exports (the only allowed default exports).
+- Validate route params (zod) before use.
