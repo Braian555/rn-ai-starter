@@ -1,3 +1,5 @@
+import { secureStorage } from '@/shared/lib/secure-storage';
+
 import { useAuthStore } from '../store/auth-store';
 
 describe('auth store', () => {
@@ -20,5 +22,22 @@ describe('auth store', () => {
     useAuthStore.setState({ status: 'loading', token: null, user: null });
     await useAuthStore.getState().restore();
     expect(useAuthStore.getState().status).toBe('authenticated');
+  });
+});
+
+describe('auth store restore errors', () => {
+  it('is unauthenticated when no token is stored', async () => {
+    await useAuthStore.getState().signOut();
+    useAuthStore.setState({ status: 'loading' });
+    await useAuthStore.getState().restore();
+    expect(useAuthStore.getState().status).toBe('unauthenticated');
+  });
+
+  it('clears an invalid stored token', async () => {
+    await secureStorage.set('auth.token', 'tampered');
+    useAuthStore.setState({ status: 'loading' });
+    await useAuthStore.getState().restore();
+    expect(useAuthStore.getState().status).toBe('unauthenticated');
+    expect(await secureStorage.get('auth.token')).toBeNull();
   });
 });

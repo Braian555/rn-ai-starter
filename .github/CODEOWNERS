@@ -1,0 +1,7 @@
+# Default owner for everything
+* @OWNER
+
+/.github/ @OWNER
+/.agents/ @OWNER
+/AGENTS.md @OWNER
+/SECURITY.md @OWNER

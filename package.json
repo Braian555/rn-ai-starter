@@ -1,6 +1,6 @@
 {
   "name": "rn-ai-starter",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/ui": "~58.0.28",
@@ -69,6 +69,7 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
+    "test:coverage": "jest --ci --coverage",
     "e2e": "maestro test .maestro",
     "check": "npm run lint && npm run typecheck && npm run test -- --ci",
     "prepare": "husky"

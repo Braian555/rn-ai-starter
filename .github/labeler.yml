@@ -1,0 +1,31 @@
+auth:
+  - changed-files:
+      - any-glob-to-any-file: ['src/features/auth/**', 'app/(auth)/**']
+home:
+  - changed-files:
+      - any-glob-to-any-file: ['src/features/home/**']
+settings:
+  - changed-files:
+      - any-glob-to-any-file: ['src/features/settings/**']
+shared:
+  - changed-files:
+      - any-glob-to-any-file: ['src/shared/**']
+routing:
+  - changed-files:
+      - any-glob-to-any-file: ['app/**']
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['docs/**', '*.md']
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', '.husky/**']
+ai-tooling:
+  - changed-files:
+      - any-glob-to-any-file:
+          ['.agents/**', '.claude/**', '.cursor/**', 'AGENTS.md', 'scripts/sync-ai-config']
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ['**/__tests__/**', '.maestro/**']
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file: ['package.json', 'package-lock.json']
