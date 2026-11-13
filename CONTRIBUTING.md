@@ -5,7 +5,7 @@ Thanks for helping improve rn-ai-starter! Humans and AI agents are both welcome 
 ## Getting started
 
 ```bash
-git clone https://github.com/<you>/rn-ai-starter.git
+git clone https://github.com/OWNER/rn-ai-starter.git
 cd rn-ai-starter
 npm install
 npx expo start
@@ -22,6 +22,7 @@ Read [AGENTS.md](AGENTS.md) (conventions) and [docs/architecture.md](docs/archit
 5. Run the full check:
    ```bash
    npm run check    # lint + typecheck + test
+   npm run test:coverage   # optional: enforces coverage thresholds (also run in CI)
    ```
 6. If you changed anything in `.agents/`, run `scripts/sync-ai-config`.
 7. Open a PR using the template.
@@ -37,6 +38,12 @@ docs: clarify EAS update rules
 ```
 
 Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
+
+## Versioning and releases
+
+- The project follows [Semantic Versioning](https://semver.org): `feat` bumps minor, `fix`/`perf` bump patch, and `!` or a `BREAKING CHANGE:` footer bumps major (minor while the version is `0.x`).
+- PRs are **squash-merged**, so the **PR title** becomes the commit message and must be a valid Conventional Commit (checked by the `PR title` workflow).
+- [release-please](https://github.com/googleapis/release-please) opens a release PR that updates `CHANGELOG.md` and the version. Merging it creates the tag and GitHub release. Do not edit `CHANGELOG.md` or the version by hand.
 
 ## Pull request checklist
 

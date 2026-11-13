@@ -47,6 +47,8 @@ flowchart LR
 | `setup-backend`    | Replacing the mock layer with Supabase/Firebase/REST         |
 | `release-eas`      | EAS builds, submit and OTA updates                           |
 | `debug-expo`       | Troubleshooting Metro, native and dependency issues          |
+| `add-push-notifications` | Adding `expo-notifications`: permissions, token registration, tap handling |
+| `add-deep-link`    | Deep/universal links with validated params and auth gating   |
 
 ### SKILL.md format
 

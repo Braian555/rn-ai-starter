@@ -128,5 +128,5 @@ Rules of the layout:
 | `.agents/agents/*.md`        | Canonical subagents; mirrored to `.claude/agents`, `.cursor/agents` |
 | `docs/prompts.md`            | Ready-to-use prompts                                         |
 
-Skills: `new-feature`, `new-screen`, `add-api-endpoint`, `add-component`, `write-tests`, `add-i18n-key`, `setup-backend`, `release-eas`, `debug-expo`.
+Skills: `new-feature`, `new-screen`, `add-api-endpoint`, `add-component`, `write-tests`, `add-i18n-key`, `setup-backend`, `release-eas`, `debug-expo`, `add-push-notifications`, `add-deep-link`.
 Subagents: `planner`, `implementer`, `reviewer`, `tester`.

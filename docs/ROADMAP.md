@@ -1,0 +1,39 @@
+# Roadmap
+
+Direction for the template. Items are intentions, not commitments. Scope stays small on purpose: advanced topics are documented as guides and skills rather than shipped as dependencies.
+
+## Now (in the template)
+
+- Feature-based structure with `auth`, `home`, `settings` reference features
+- Expo SDK 58 / React Native 0.88 (New Architecture), Expo Router, TanStack Query, Zustand, NativeWind, i18n (en, pt)
+- Mock auth with tokens in `expo-secure-store`
+- AI tooling: `AGENTS.md`, skills, subagents, sync script
+- [ADRs](adr/README.md) and [architecture](architecture.md) docs
+
+## Documented, opt-in (guides and skills)
+
+- Push notifications: skill `add-push-notifications`
+- Deep linking: skill `add-deep-link`
+- [Offline-first](offline-first.md) with persisted TanStack Query cache
+- [Sentry and analytics](observability.md)
+- Real backend: skill `setup-backend`
+
+## Next
+
+- Lint rule enforcing feature boundaries (`no-restricted-imports`)
+- Persist theme preference
+- More Maestro flows for critical journeys
+- Optional example feature with a list/detail and real zod-validated API
+
+## Later
+
+- Reference implementations behind separate branches or templates for offline-first and push
+- Evaluate NativeWind / Tailwind major upgrade ([ADR 0004](adr/0004-nativewind-styling.md))
+- Additional locales
+
+## Out of scope
+
+- Shipping a backend
+- Heavy UI kits or state libraries beyond the chosen stack
+
+Propose changes through an issue or a pull request.

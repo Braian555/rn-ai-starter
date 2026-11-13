@@ -24,36 +24,94 @@ src/
     theme/                   Tokens + provider (light/dark)
 ```
 
-## Dependency rules
+## Layers
 
 ```mermaid
 flowchart TD
-  app["app/ (routes)"] --> features["src/features/*"]
-  app --> shared["src/shared/*"]
+  subgraph routes["app/ (Expo Router, thin wrappers)"]
+    root["_layout.tsx: providers + auth guards"]
+    authGroup["(auth)/login"]
+    tabsGroup["(tabs)/index, settings"]
+  end
+  subgraph features["src/features/*  (public index.ts only)"]
+    auth["auth"]
+    home["home"]
+    settings["settings"]
+  end
+  subgraph shared["src/shared/*"]
+    ui["ui"]
+    lib["lib: api-client, query-client, secure-storage"]
+    config["config"]
+    i18n["i18n"]
+    theme["theme"]
+  end
+  routes --> features
+  routes --> shared
   features --> shared
-  features -. "public index.ts only" .-> features
 ```
 
-1. `app/` -> may import features (via `index.ts`) and shared.
-2. `features/*` -> may import shared and **only the public `index.ts`** of other features.
-3. `shared/*` -> never imports features or `app/`.
+## Dependency rules
+
+1. `app/` may import features (via `index.ts`) and shared.
+2. `features/*` may import shared and **only the public `index.ts`** of other features.
+3. `shared/*` never imports features or `app/`.
 4. Use the `@/` alias for all cross-folder imports.
+
+These rules are enforced by convention and code review (see [ADR 0002](adr/0002-feature-based-structure.md)), not by a lint rule.
 
 ## Data flow
 
 ```mermaid
 flowchart LR
   Screen --> Hook["feature hook"]
-  Hook --> Query["TanStack Query"]
+  Hook --> Query["TanStack Query (useQuery / useMutation)"]
   Query --> Api["feature api/ (zod parse)"]
-  Api --> Client["shared/lib api client"]
-  Hook --> Store["Zustand slice (UI state)"]
+  Api --> Client["shared/lib/api-client (fetch)"]
+  Client --> Backend[("REST backend")]
+  Hook --> Store["Zustand slice (client state)"]
 ```
 
-- **Server state** (anything from the network) lives in TanStack Query. Query keys come from typed factories per feature.
-- **Client state** (UI preferences, ephemeral selections, session flags) lives in Zustand slices. Use selectors.
-- **Validation**: every response and form is validated with zod; types are inferred from schemas.
-- **Persistence**: tokens in `expo-secure-store`; non-sensitive preferences may use a persisted Zustand store.
+- **Server state** lives in TanStack Query. The shared `queryClient` uses `retry: 1` and `staleTime: 30s`. Query keys come from typed factories per feature.
+- **Client state** (session, theme preference) lives in Zustand slices; use selectors.
+- **Validation**: responses and forms are validated with zod; types are inferred from schemas. `apiClient` returns `unknown` on purpose.
+- **Persistence**: tokens in `expo-secure-store` via `shared/lib/secure-storage`. The theme preference is in-memory today.
+
+See [ADR 0003](adr/0003-tanstack-query-and-zustand.md).
+
+## Auth flow
+
+The auth API in `features/auth/api/auth-api.ts` is a **mock** (no network); swap the bodies for a real backend using the `setup-backend` skill.
+
+```mermaid
+sequenceDiagram
+  participant App as RootLayout
+  participant Store as useAuthStore
+  participant SS as secure-store
+  participant API as auth-api
+  participant UI as Login screen
+
+  App->>Store: restore() on mount (status = loading, splash visible)
+  Store->>SS: get("auth.token")
+  alt no token
+    Store-->>App: status = unauthenticated
+  else token found
+    Store->>API: fetchMe(token)
+    alt valid
+      Store-->>App: status = authenticated
+    else invalid
+      Store->>SS: remove("auth.token")
+      Store-->>App: status = unauthenticated
+    end
+  end
+  App->>App: Stack.Protected guards pick (tabs) or (auth)
+  UI->>API: useLogin -> login(email, password)
+  API-->>UI: { token, user }
+  UI->>Store: signIn(session)
+  Store->>SS: set("auth.token", token)
+  Store-->>App: status = authenticated, guards switch to (tabs)
+```
+
+Sign-out removes the token and sets `unauthenticated`; the guards route back to `(auth)`. See [ADR 0006](adr/0006-secure-store-for-tokens.md).
 
 ## Cross-cutting concerns
 
@@ -66,9 +124,23 @@ flowchart LR
 | Config     | `EXPO_PUBLIC_*` env vars read through `shared/config` only                            |
 | Testing    | Jest + RNTL co-located per feature; Maestro for end-to-end flows                      |
 
+## Trade-offs
+
+| Decision | Benefit | Cost |
+| -------- | ------- | ---- |
+| Feature folders ([0002](adr/0002-feature-based-structure.md)) | Local changes, clear public surface | Boundaries rely on review; some folder overhead |
+| TanStack Query + Zustand ([0003](adr/0003-tanstack-query-and-zustand.md)) | No stale copies, small stores | Two mental models |
+| NativeWind 4 ([0004](adr/0004-nativewind-styling.md)) | Tokens, `dark:` variants, familiar classes | Pinned to Tailwind 3; a few inline styles remain |
+| Expo + Router ([0001](adr/0001-expo-and-expo-router.md)) | Typed file routes, EAS builds and OTA | Native modules need dev clients; SDK-gated versions |
+| Secure store for tokens ([0006](adr/0006-secure-store-for-tokens.md)) | OS keystore, one access point | Small values only; no web equivalent |
+| Mock auth | Runs with zero setup | Must be replaced before production |
+| Root guard returns `null` while loading | No flash of wrong screen (splash stays) | Nothing renders if `restore()` never settles |
+
 ## Decisions
 
-- **Feature folders over layer folders**: changes stay local, and features are easy for humans and agents to find and reason about.
-- **Thin routes**: Expo Router owns URLs; features own behavior. Screens are reusable and testable without the router.
-- **Separate server and client state**: avoids stale copies and manual syncing.
-- **API-agnostic auth**: lets you adopt any backend without touching UI code (see the `setup-backend` skill).
+Architecture decisions are recorded as [ADRs](adr/README.md).
+
+## Related guides
+
+- [Offline-first](offline-first.md), [Observability (Sentry and analytics)](observability.md)
+- Skills: `add-push-notifications`, `add-deep-link`
