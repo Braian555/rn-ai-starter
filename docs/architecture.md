@@ -40,7 +40,7 @@ flowchart TD
   end
   subgraph shared["src/shared/*"]
     ui["ui"]
-    lib["lib: api-client, query-client, secure-storage"]
+    lib["lib: api-client, query-client, secure-storage, preferences-storage"]
     config["config"]
     i18n["i18n"]
     theme["theme"]
@@ -74,7 +74,7 @@ flowchart LR
 - **Server state** lives in TanStack Query. The shared `queryClient` uses `retry: 1` and `staleTime: 30s`. Query keys come from typed factories per feature.
 - **Client state** (session, theme preference) lives in Zustand slices; use selectors.
 - **Validation**: responses and forms are validated with zod; types are inferred from schemas. `apiClient` returns `unknown` on purpose.
-- **Persistence**: tokens in `expo-secure-store` via `shared/lib/secure-storage`. The theme preference is in-memory today.
+- **Persistence**: tokens in `expo-secure-store` via `shared/lib/secure-storage`. Theme and language go through the separate `shared/lib/preferences-storage` (its own keychain service on iOS/Android, `localStorage` on web) and are validated with zod on read. Never put tokens there: on web, `secure-storage` stays in memory.
 
 See [ADR 0003](adr/0003-tanstack-query-and-zustand.md).
 
@@ -117,7 +117,7 @@ Sign-out removes the token and sets `unauthenticated`; the guards route back to 
 
 | Concern    | Approach                                                                              |
 | ---------- | ------------------------------------------------------------------------------------- |
-| Styling    | NativeWind classes; tokens in `shared/theme`; `dark:` variants                        |
+| Styling    | NativeWind classes; color tokens in `shared/theme/colors.js`; `dark:` variants        |
 | i18n       | `react-i18next`, locale files (`en.ts`, `pt.ts`) in `shared/i18n/locales`, namespaced keys per feature    |
 | Auth       | Mock, API-agnostic implementation in `features/auth/api`; swap for Supabase/Firebase  |
 | Navigation | Expo Router typed routes; auth gating in root `_layout`                               |

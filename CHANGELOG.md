@@ -24,5 +24,5 @@ From the next release on, this file is maintained automatically by [release-plea
 - AI tooling: `AGENTS.md`, skills, subagents and sync script.
 - GitHub Actions CI, EAS preview workflow, Dependabot, issue and PR templates.
 
-[Unreleased]: https://github.com/OWNER/rn-ai-starter/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/rn-ai-starter/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Braian555/rn-ai-starter/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Braian555/rn-ai-starter/releases/tag/v0.1.0

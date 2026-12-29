@@ -21,11 +21,11 @@ We need consistent, themeable styling with dark mode that is quick to write and 
 
 ## Decision Outcome
 
-Chosen option: `nativewind ^4.2.7` with `tailwindcss ^3.4.19`. Tokens (`primary`, `surface`, `muted`) live in `tailwind.config.js`, `darkMode: 'class'` is driven by the `useThemeStore` preference (`system | light | dark`) via NativeWind's `colorScheme`, and `global.css` is imported in the root layout. Primitives live in `src/shared/ui`.
+Chosen option: `nativewind ^4.2.7` with `tailwindcss ^3.4.19`. Color tokens live in `src/shared/theme/colors.js`, which `tailwind.config.js` imports, `darkMode: 'class'` is driven by the `useThemeStore` preference (`system | light | dark`) via NativeWind's `colorScheme`, and `global.css` is imported in the root layout. Primitives live in `src/shared/ui`.
 
 ### Consequences
 
 - Good, because styling is declarative, with `dark:` variants and tokens instead of hard-coded colors.
 - Good, because the Tailwind class vocabulary is widely known.
 - Bad, because NativeWind 4 is pinned to Tailwind 3; moving to Tailwind 4 requires NativeWind 5 and a migration.
-- Bad, because a few props (e.g. tab bar colors in `app/(tabs)/_layout.tsx`) cannot take classes and use inline values.
+- Bad, because a few props (e.g. tab bar colors in `app/(tabs)/_layout.tsx`) cannot take classes and read the same tokens through `useThemeColor`.

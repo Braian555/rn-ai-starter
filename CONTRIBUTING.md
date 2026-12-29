@@ -5,7 +5,7 @@ Thanks for helping improve rn-ai-starter! Humans and AI agents are both welcome 
 ## Getting started
 
 ```bash
-git clone https://github.com/OWNER/rn-ai-starter.git
+git clone https://github.com/Braian555/rn-ai-starter.git
 cd rn-ai-starter
 npm install
 npx expo start

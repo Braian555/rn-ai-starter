@@ -21,7 +21,6 @@ Direction for the template. Items are intentions, not commitments. Scope stays s
 ## Next
 
 - Lint rule enforcing feature boundaries (`no-restricted-imports`)
-- Persist theme preference
 - More Maestro flows for critical journeys
 - Optional example feature with a list/detail and real zod-validated API
 

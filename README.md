@@ -5,11 +5,11 @@
 **An Expo + React Native template built for AI-assisted development.**
 Clone it, open it in your favorite AI coding tool, and describe the app you want.
 
-[![CI](https://github.com/OWNER/rn-ai-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/rn-ai-starter/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/OWNER/rn-ai-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/OWNER/rn-ai-starter/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/OWNER/rn-ai-starter/badge)](https://securityscorecards.dev/viewer/?uri=github.com/OWNER/rn-ai-starter)
-[![License](https://img.shields.io/github/license/OWNER/rn-ai-starter)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/OWNER/rn-ai-starter)](https://github.com/OWNER/rn-ai-starter/releases)
+[![CI](https://github.com/Braian555/rn-ai-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/Braian555/rn-ai-starter/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Braian555/rn-ai-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/Braian555/rn-ai-starter/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Braian555/rn-ai-starter/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Braian555/rn-ai-starter)
+[![License](https://img.shields.io/github/license/Braian555/rn-ai-starter)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Braian555/rn-ai-starter)](https://github.com/Braian555/rn-ai-starter/releases)
 [![Expo](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo)](https://expo.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![AGENTS.md](https://img.shields.io/badge/AGENTS.md-ready-8A2BE2)](AGENTS.md)
@@ -25,27 +25,38 @@ AI agents write better code when the repo tells them how. This starter pairs a p
 
 ## Why this template
 
-- **Production-minded, not a toy:** strict TypeScript, feature boundaries, secure token storage, zod-validated API boundary, tests, CI and release automation from day one.
+- **Production-minded, not a toy:** strict TypeScript, documented feature boundaries, secure token storage on iOS and Android, a typed API client, tests, CI and release automation from day one.
 - **Decisions are documented:** every major choice has an [ADR](docs/adr/README.md), so you know why, not just what.
 - **AI-native:** one canonical `AGENTS.md`, adapters for every major tool, 11 skills and 4 subagents.
 - **Secure supply chain:** CodeQL, OpenSSF Scorecard, gitleaks, dependency review and Dependabot.
 - **Small on purpose:** advanced topics (offline-first, observability, push, deep links) are guides and skills, not forced dependencies.
 
-## What hiring teams look for
+## Where to look
 
-| Signal | Where to find it |
-| ------ | ---------------- |
-| Architecture and boundaries | [`docs/architecture.md`](docs/architecture.md), [`src/features/`](src/features), [`src/shared/`](src/shared) |
+### Implemented in the code
+
+| Topic | Where to find it |
+| ----- | ---------------- |
+| Architecture | [`docs/architecture.md`](docs/architecture.md), [`src/features/`](src/features), [`src/shared/`](src/shared). Boundaries are a convention, not yet enforced by lint |
 | Documented decisions | [`docs/adr/`](docs/adr/README.md) |
-| Testing discipline | [`src/features/auth/__tests__/`](src/features/auth/__tests__), [`src/shared/lib/__tests__/`](src/shared/lib/__tests__), [`.maestro/login.yaml`](.maestro/login.yaml), [`jest.config.js`](jest.config.js) |
-| CI/CD and releases | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`release.yml`](.github/workflows/release.yml), [`release-please-config.json`](release-please-config.json), [`eas.json`](eas.json), [`CHANGELOG.md`](CHANGELOG.md) |
-| Security practices | [`SECURITY.md`](SECURITY.md), [`codeql.yml`](.github/workflows/codeql.yml), [`scorecard.yml`](.github/workflows/scorecard.yml), [`gitleaks.yml`](.github/workflows/gitleaks.yml), [`secure-storage.ts`](src/shared/lib/secure-storage.ts) |
-| Typed, validated data layer | [`src/shared/lib/api-client.ts`](src/shared/lib/api-client.ts), [`src/features/auth/schemas.ts`](src/features/auth/schemas.ts) |
-| Offline and observability thinking | [`docs/offline-first.md`](docs/offline-first.md), [`docs/observability.md`](docs/observability.md) |
-| Accessibility and i18n | [`src/shared/ui/`](src/shared/ui), [`src/shared/i18n/`](src/shared/i18n) |
-| Collaboration hygiene | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`.github/CODEOWNERS`](.github/CODEOWNERS), [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md), [`commitlint.config.js`](commitlint.config.js), [`SUPPORT.md`](SUPPORT.md) |
-| Roadmap and product thinking | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
+| Unit and component tests | [`src/features/auth/__tests__/`](src/features/auth/__tests__), [`src/shared/lib/__tests__/`](src/shared/lib/__tests__), [`jest.config.js`](jest.config.js) |
+| End-to-end test (run manually) | [`.maestro/login.yaml`](.maestro/login.yaml), a login flow that CI does not run |
+| CI and releases | [`ci.yml`](.github/workflows/ci.yml), [`release.yml`](.github/workflows/release.yml), [`release-please-config.json`](release-please-config.json), [`eas.json`](eas.json) |
+| Security | [`SECURITY.md`](SECURITY.md), [`codeql.yml`](.github/workflows/codeql.yml), [`scorecard.yml`](.github/workflows/scorecard.yml), [`gitleaks.yml`](.github/workflows/gitleaks.yml), [`secure-storage.ts`](src/shared/lib/secure-storage.ts) |
+| API client and validation | [`api-client.ts`](src/shared/lib/api-client.ts) (errors and timeout), [`schemas.ts`](src/features/auth/schemas.ts) (zod form validation). Auth is a mock, so there is no real backend response to validate yet |
+| Accessibility and i18n | [`src/shared/ui/`](src/shared/ui) (basic roles and labels), [`src/shared/i18n/`](src/shared/i18n) (`en`, `pt`) |
+| Collaboration | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODEOWNERS`](.github/CODEOWNERS), [PR template](.github/PULL_REQUEST_TEMPLATE.md), [`commitlint.config.js`](commitlint.config.js), [`SUPPORT.md`](SUPPORT.md) |
 | AI-assisted workflow | [`AGENTS.md`](AGENTS.md), [`docs/ai-workflow.md`](docs/ai-workflow.md), [`.agents/`](.agents) |
+
+### Guides and skills only (not installed)
+
+| Topic | Guide or skill |
+| ----- | -------------- |
+| Offline-first | [`docs/offline-first.md`](docs/offline-first.md) |
+| Crash reporting and analytics | [`docs/observability.md`](docs/observability.md) |
+| Push notifications | [`add-push-notifications`](.agents/skills/add-push-notifications/SKILL.md) |
+| Deep links | [`add-deep-link`](.agents/skills/add-deep-link/SKILL.md) |
+| Real backend | [`setup-backend`](.agents/skills/setup-backend/SKILL.md) |
 
 ## Features
 
@@ -53,21 +64,27 @@ AI agents write better code when the repo tells them how. This starter pairs a p
 - Feature-based architecture with documented boundaries (lint enforcement is on the [roadmap](docs/ROADMAP.md))
 - TanStack Query, Zustand, NativeWind, react-i18next, react-hook-form + zod
 - Example auth (mock, backend-agnostic), light/dark theme, login/home/settings screens
-- Quality: ESLint + Prettier, Jest + RNTL, Maestro e2e, Husky + commitlint, GitHub Actions
+- Quality: ESLint + Prettier, Jest + RNTL, a Maestro login flow (manual), Husky + commitlint, GitHub Actions
 - Delivery: EAS Build/Submit/Update profiles, release-please, CodeQL, Scorecard, gitleaks
 - AI-ready: `AGENTS.md`, Cursor rules, Claude Code and Copilot adapters, 11 skills, 4 subagents
 
 ## Quick start
 
-Use this repo as a template (**Use this template** button on GitHub) or clone it:
+Requires Node 22 or newer. Use this repo as a template (**Use this template** button on GitHub) or clone it:
 
 ```bash
-git clone https://github.com/OWNER/rn-ai-starter.git my-app
+git clone https://github.com/Braian555/rn-ai-starter.git my-app
 cd my-app
+
+# Make it yours: run once. Add --dry-run to preview the changes.
+node scripts/setup-app --name "My App" --bundle-id com.acme.myapp --owner your-github-user
+
 npm install
 cp .env.example .env   # optional: EXPO_PUBLIC_API_URL
 npx expo start
 ```
+
+[`scripts/setup-app`](scripts/setup-app) replaces the template name, slug, scheme, bundle ID and GitHub owner, removes the placeholder EAS IDs and refreshes `package-lock.json`. Run `node scripts/setup-app --help` to see all options.
 
 Press `i` for iOS simulator, `a` for Android, or scan the QR code with Expo Go.
 
@@ -77,8 +94,17 @@ Press `i` for iOS simulator, `a` for Android, or scan the QR code with Expo Go.
 | `npm run format`    | Prettier (`format:check` to verify)   |
 | `npm run typecheck` | TypeScript, no emit                   |
 | `npm run test`      | Jest + React Native Testing Library   |
-| `npm run e2e`       | Maestro flows                         |
+| `npm run e2e`       | Maestro flows (manual, see below)     |
 | `npm run check`     | lint + typecheck + test               |
+
+### End-to-end tests
+
+The Maestro flow runs manually; CI does not run it. It needs the [Maestro CLI](https://docs.maestro.dev) and the native app installed on a simulator or emulator (Expo Go is not enough, because the flow launches the app by its bundle ID). The flow expects the device language to be English.
+
+```bash
+npx expo run:ios       # or: npx expo run:android
+npm run e2e           # in another terminal
+```
 
 ## Stack
 

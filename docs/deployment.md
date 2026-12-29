@@ -57,7 +57,16 @@ Rules:
 
 ## CI
 
-`.github/workflows/` runs lint, typecheck and tests on every PR. An optional EAS preview-build workflow needs an `EXPO_TOKEN` repository secret (create with `eas login` -> Expo account -> access tokens).
+[`ci.yml`](../.github/workflows/ci.yml) runs on every PR and on pushes to `main`:
+
+- lint, format check, typecheck and tests with coverage;
+- AI config sync check (`scripts/sync-ai-config --check`);
+- `expo-doctor`;
+- JavaScript export for Android and iOS (no native build, no web export).
+
+Other workflows in `.github/workflows/` handle CodeQL, secret scanning, dependency review, PR title checks, labels, OpenSSF Scorecard and releases (release-please). Maestro e2e flows are **not** run in CI; run `npm run e2e` manually.
+
+The optional [EAS preview workflow](../.github/workflows/eas-preview.yml) starts only when triggered manually or when a PR gets the `preview` label. It needs an EAS project and an `EXPO_TOKEN` repository secret (create the token in your Expo account settings, under access tokens).
 
 ## Release checklist
 

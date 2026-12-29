@@ -22,7 +22,7 @@ The template needs a React Native foundation with fast onboarding, managed nativ
 
 ## Decision Outcome
 
-Chosen option: "Expo + Expo Router". The repo targets Expo SDK 58 (`expo ~58.0.x`), React Native 0.88.1 with `newArchEnabled: true`, React 19.3 and `expo-router ~58.0.x`. `app.json` enables `typedRoutes` and the React Compiler. Auth gating uses `Stack.Protected` guards in `app/_layout.tsx`.
+Chosen option: "Expo + Expo Router". The repo targets Expo SDK 58 (`expo ~58.0.x`), React Native 0.88.1 (New Architecture), React 19.3 and `expo-router ~58.0.x`. `app.json` enables `typedRoutes` and the React Compiler. Auth gating uses `Stack.Protected` guards in `app/_layout.tsx`.
 
 ### Consequences
 
