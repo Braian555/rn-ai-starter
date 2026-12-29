@@ -77,7 +77,7 @@ export default function HabitsRoute() {
 }
 ```
 
-Register the tab in `app/(tabs)/_layout.tsx`.
+Register the tab, with its title and icon, in `app/(tabs)/_layout.tsx`.
 
 ## 6. i18n
 
@@ -98,7 +98,7 @@ npm run check
 `src/features/posts` is a reference for a list/detail backed by a real public API (JSONPlaceholder). Nothing else imports it, so to remove it:
 
 1. Delete `src/features/posts/` and `app/(tabs)/posts/`.
-2. Delete the `posts` line in `app/(tabs)/_layout.tsx`.
+2. Delete the `posts` entry in `app/(tabs)/_layout.tsx`.
 3. Delete the `posts` block in each file of `src/shared/i18n/locales/`.
 4. Run `npm run check`.
 

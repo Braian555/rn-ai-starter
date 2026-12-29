@@ -8,6 +8,7 @@ app/                         Expo Router (routes only)
   (auth)/                    Unauthenticated screens (login)
   (tabs)/                    Main app tabs (home, posts, settings)
   showcase.tsx               Public design system gallery, outside the auth guards
+  +not-found.tsx             Localized 404 for unmatched routes
 src/
   features/<feature>/
     components/              Feature UI

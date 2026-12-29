@@ -14,8 +14,11 @@ export function ShowcaseScreen() {
   const { isDark, setPreference } = useTheme();
   const [name, setName] = useState('');
   return (
-    <Screen>
-      <ScrollView className="flex-1" contentContainerClassName="gap-8 pb-6">
+    <Screen fullWidth>
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="mx-auto w-full max-w-2xl gap-8 pb-6"
+      >
         <View className="gap-1">
           <Text variant="title" accessibilityRole="header">
             {t('showcase.title')}

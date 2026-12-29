@@ -7,6 +7,12 @@ export const en = {
       body: 'An unexpected error occurred. Please try again.',
       retry: 'Try again',
     },
+    notFound: {
+      title: 'Page not found',
+      body: 'This page does not exist or has moved. Check the address, or go back to the app.',
+      app: 'Go to the app',
+      showcase: 'See the design system',
+    },
   },
   auth: {
     title: 'Welcome back',

@@ -9,6 +9,12 @@ export const pt: Translation = {
       body: 'Ocorreu um erro inesperado. Tente novamente.',
       retry: 'Tentar novamente',
     },
+    notFound: {
+      title: 'Página não encontrada',
+      body: 'Esta página não existe ou mudou de lugar. Confira o endereço ou volte para o app.',
+      app: 'Ir para o app',
+      showcase: 'Ver o design system',
+    },
   },
   auth: {
     title: 'Bem-vindo de volta',
