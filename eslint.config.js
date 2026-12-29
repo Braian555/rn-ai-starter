@@ -26,7 +26,7 @@ const restrictImports = (files, ...patterns) => ({
 });
 
 module.exports = defineConfig([
-  globalIgnores(['dist/*', '.expo/*', 'coverage/*', 'node_modules/*']),
+  globalIgnores(['dist/*', '.expo/*', 'coverage/*', 'node_modules/*', 'expo-env.d.ts']),
   expoConfig,
   prettier,
   {

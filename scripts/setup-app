@@ -152,9 +152,13 @@ function listTextFiles(dir = '') {
 
 function createReplacer(app, currentOwner) {
   const nameLiteral = app.name.includes("'") ? `"${app.name}"` : `'${app.name}'`;
+  const pagesUrl = `${app.owner.toLowerCase()}.github.io/${app.slug}`;
   const replacements = new Map([
     [TEMPLATE.bundleId, app.bundleId],
     [`${currentOwner}/${TEMPLATE.slug}`, `${app.owner}/${app.slug}`],
+    // GitHub Pages demo. Host names are lowercase, but accept the owner as typed too.
+    [`${currentOwner}.github.io/${TEMPLATE.slug}`, pagesUrl],
+    [`${currentOwner.toLowerCase()}.github.io/${TEMPLATE.slug}`, pagesUrl],
     [TEMPLATE.slug, app.slug],
     [TEMPLATE.scheme, app.scheme],
     [`'${TEMPLATE.name}'`, nameLiteral],

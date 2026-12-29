@@ -10,3 +10,4 @@ Decisions are recorded in [MADR](https://adr.github.io/madr/) format. Copy [`tem
 | [0004](0004-nativewind-styling.md) | NativeWind for styling | accepted |
 | [0005](0005-agents-md-single-source.md) | `AGENTS.md` as the single source for AI agents | accepted |
 | [0006](0006-secure-store-for-tokens.md) | `expo-secure-store` for tokens | accepted |
+| [0007](0007-single-app-repository.md) | Single app repository instead of a monorepo | accepted |

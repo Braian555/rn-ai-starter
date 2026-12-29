@@ -1,9 +1,12 @@
+# Selects by testID only, so it passes in any device language.
 appId: com.example.rnaistarter
 name: Login flow
 ---
 - launchApp:
     clearState: true
-- assertVisible: 'Welcome back'
+    clearKeychain: true # iOS keeps the session token in the Keychain, which clearState does not clear
+- assertVisible:
+    id: 'login-email'
 - tapOn:
     id: 'login-email'
 - inputText: 'demo@example.com'
@@ -13,6 +16,11 @@ name: Login flow
 - hideKeyboard
 - tapOn:
     id: 'login-submit'
-- assertVisible: 'Home'
-- tapOn: 'Settings'
-- assertVisible: 'Sign out'
+- assertVisible:
+    id: 'home-welcome'
+- tapOn:
+    id: 'tab-settings'
+- tapOn:
+    id: 'settings-sign-out'
+- assertVisible:
+    id: 'login-email'

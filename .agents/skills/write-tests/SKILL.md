@@ -12,7 +12,7 @@ description: Write Jest and React Native Testing Library tests (components, hook
 4. API functions: mock the shared client; cover success, malformed response (zod error) and failure.
 5. Zustand: reset state in `beforeEach` (`store.setState(initialState, true)`); test actions and selectors.
 6. Wrap in the theme/i18n providers via the shared test render helper when it exists.
-7. E2E (critical flows only): add a Maestro YAML in `.maestro/` using stable `testID`s or visible text; run with `npm run e2e`.
+7. E2E (critical flows only): add a Maestro YAML in `.maestro/` using stable `testID`s, never visible text (it changes with the language); run with `npm run e2e`.
 8. Run `npm run test` and finally `npm run check`.
 
 ## Rules

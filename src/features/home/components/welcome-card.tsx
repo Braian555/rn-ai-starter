@@ -7,7 +7,7 @@ export function WelcomeCard() {
   const { t } = useTranslation();
   const name = useAuthStore((s) => s.user?.name ?? '');
   return (
-    <Card className="gap-1">
+    <Card testID="home-welcome" className="gap-1">
       <Text variant="title">{t('home.greeting', { name })}</Text>
       <Text variant="muted">{t('home.body')}</Text>
     </Card>

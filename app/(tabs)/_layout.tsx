@@ -20,7 +20,10 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" options={{ title: t('home.title') }} />
       <Tabs.Screen name="posts" options={{ title: t('posts.title') }} />
-      <Tabs.Screen name="settings" options={{ title: t('settings.title') }} />
+      <Tabs.Screen
+        name="settings"
+        options={{ title: t('settings.title'), tabBarButtonTestID: 'tab-settings' }}
+      />
     </Tabs>
   );
 }

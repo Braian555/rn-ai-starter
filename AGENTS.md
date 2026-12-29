@@ -6,7 +6,7 @@ Tool-specific files (`CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/ru
 
 ## Project overview
 
-`rn-ai-starter` is an Expo + React Native template, organized by feature and pre-configured for AI-assisted development.
+`rn-ai-starter` is an Expo + React Native template, organized by feature and pre-configured for AI-assisted development. It is a single app, not a monorepo: do not add workspaces or packages ([ADR 0007](docs/adr/0007-single-app-repository.md)).
 
 - Expo SDK 58, React Native 0.88 (New Architecture), React 19, TypeScript `strict`
 - Routing: Expo Router (file-based, in `app/`)
@@ -72,7 +72,7 @@ Rules of the layout:
 - Function components + hooks only. Keep components small and presentational; push logic into hooks.
 - Style with NativeWind `className`. No inline `StyleSheet` unless a prop cannot be expressed via classes.
 - Use theme tokens and `dark:` variants. Never hardcode colors.
-- Reuse `src/shared/ui` primitives before creating new ones. Add accessibility props (`accessibilityRole`, `accessibilityLabel`) to interactive elements.
+- Reuse `src/shared/ui` primitives before creating new ones, and add each new one to the gallery in `src/features/showcase/`. Add accessibility props (`accessibilityRole`, `accessibilityLabel`) to interactive elements.
 
 ### State and data
 - Server data → TanStack Query (`useQuery`/`useMutation`) with typed query-key factories in the feature's `api/`. Never copy server data into Zustand.
@@ -90,6 +90,7 @@ Rules of the layout:
 - Test behavior with RNTL (`screen.getByRole`, `getByText`), not implementation details.
 - Co-locate tests in `src/features/<feature>/__tests__/`. Mock the network at the API layer.
 - New logic and bug fixes require tests. Critical user journeys get a Maestro flow in `.maestro/`.
+- Maestro flows select by `testID` (`<feature>-<element>`, e.g. `login-submit`; tabs use `tab-<name>`), never by visible text, so they pass in any language. When you rename or remove a `testID`, update the flows.
 
 ### Security
 - Never commit secrets. Public config uses `EXPO_PUBLIC_*` env vars via `src/shared/config`; assume they are visible to users.
@@ -103,7 +104,7 @@ Rules of the layout:
 
 1. Read this file and the relevant skill in `.agents/skills/` before coding.
 2. For non-trivial work: plan first (see `planner` agent), then implement, then review/test.
-3. Follow existing patterns in `src/features/` (use the example features as reference).
+3. Follow existing patterns in `src/features/` (use the example features as reference: `posts` for server data, `auth` for forms and client state).
 4. Make the smallest change that satisfies the request. Don't refactor unrelated code or add dependencies without need.
 5. Run `npm run check` and fix failures before reporting completion.
 
