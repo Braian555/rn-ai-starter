@@ -1,8 +1,8 @@
 name: Labeler
 
-# Runs trusted base-branch code only; it never checks out or executes PR code.
+# Uses `pull_request` because GitHub blocks `pull_request_target` on public repositories by default.
 on:
-  pull_request_target:
+  pull_request:
 
 concurrency:
   group: labeler-${{ github.event.pull_request.number }}
@@ -13,10 +13,15 @@ permissions:
 
 jobs:
   label:
+    # Forks only get a read-only token. Dependabot sets its own labels, which `sync-labels` could remove.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
+      issues: write # creates labels that do not exist yet
       pull-requests: write
     steps:
       - uses: actions/labeler@v5

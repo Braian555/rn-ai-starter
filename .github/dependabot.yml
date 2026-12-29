@@ -1,5 +1,17 @@
 version: 2
 updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: 'ci(deps)'
+    groups:
+      actions:
+        patterns: ['*']
+
+  # The `ignore` rules use `update-types`, which targets version updates only,
+  # so Dependabot can still open security PRs for these packages.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -10,12 +22,41 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: 'ci(deps)'
-    groups:
-      actions:
-        patterns: ['*']
+    ignore:
+      # Versions set by the Expo SDK. Update them with `npx expo install --fix`.
+      - dependency-name: 'expo'
+        update-types:
+          [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
+      - dependency-name: 'expo-*'
+        update-types:
+          [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
+      - dependency-name: 'react'
+        update-types:
+          [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
+      - dependency-name: 'react-dom'
+        update-types:
+          [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
+      - dependency-name: 'react-native'
+        update-types:
+          [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
+      - dependency-name: 'react-native-*'
+        update-types:
+          [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
+      - dependency-name: 'jest-expo'
+        update-types:
+          [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
+      - dependency-name: 'eslint-config-expo'
+        update-types:
+          [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
+      # Follows the React version.
+      - dependency-name: '@types/react'
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      # NativeWind 4 only supports Tailwind CSS 3.
+      - dependency-name: 'tailwindcss'
+        update-types: [version-update:semver-major]
+      # The eslint-plugin-react used by eslint-config-expo does not support ESLint 10.
+      - dependency-name: 'eslint'
+        update-types: [version-update:semver-major]
+      # The typescript-eslint used by eslint-config-expo requires TypeScript < 6.1.
+      - dependency-name: 'typescript'
+        update-types: [version-update:semver-major, version-update:semver-minor]

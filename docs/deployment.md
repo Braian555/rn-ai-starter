@@ -66,7 +66,14 @@ Rules:
 
 Other workflows in `.github/workflows/` handle CodeQL, secret scanning, dependency review, PR title checks, labels, OpenSSF Scorecard and releases (release-please). Maestro e2e flows are **not** run in CI; run `npm run e2e` manually.
 
-The optional [EAS preview workflow](../.github/workflows/eas-preview.yml) starts only when triggered manually or when a PR gets the `preview` label. It needs an EAS project and an `EXPO_TOKEN` repository secret (create the token in your Expo account settings, under access tokens).
+The optional [EAS preview workflow](../.github/workflows/eas-preview.yml) starts only when triggered manually (**Actions > EAS Preview > Run workflow**, then pick the branch). It needs an EAS project and an `EXPO_TOKEN` repository secret (create the token in your Expo account settings, under access tokens). Without the secret, the run passes and skips the build.
+
+Two repository settings are required:
+
+- **Settings > Advanced Security**: enable **Dependency graph**, or the dependency review fails.
+- **Settings > Actions > General**: allow GitHub Actions to create pull requests, or release-please cannot open the release PR.
+
+Dependabot updates GitHub Actions and the npm packages that Expo does not manage. Update the Expo-managed ones with `npx expo install --fix`.
 
 ## Web demo (GitHub Pages)
 
