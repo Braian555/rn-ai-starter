@@ -5,9 +5,13 @@ Direction for the template. Items are intentions, not commitments. Scope stays s
 ## Now (in the template)
 
 - Feature-based structure with `auth`, `home`, `settings` reference features
+- `posts`: example list/detail feature backed by a public API, with zod-validated responses
+- `showcase`: public design system gallery at `/showcase`, with an opt-in [GitHub Pages deploy](deployment.md#web-demo-github-pages)
 - Expo SDK 58 / React Native 0.88 (New Architecture), Expo Router, TanStack Query, Zustand, NativeWind, i18n (en, pt)
 - Mock auth with tokens in `expo-secure-store`
 - Feature boundaries enforced by ESLint (`no-restricted-imports`)
+- Maestro login flow (run manually) that selects by `testID`, so it does not depend on the device language
+- `scripts/setup-app` to rename a fresh clone
 - AI tooling: `AGENTS.md`, skills, subagents, sync script
 - [ADRs](adr/README.md) and [architecture](architecture.md) docs
 
@@ -21,8 +25,8 @@ Direction for the template. Items are intentions, not commitments. Scope stays s
 
 ## Next
 
+- Light and dark screenshots and the live demo link in the README
 - More Maestro flows for critical journeys
-- Optional example feature with a list/detail and real zod-validated API
 
 ## Later
 
@@ -33,6 +37,7 @@ Direction for the template. Items are intentions, not commitments. Scope stays s
 ## Out of scope
 
 - Shipping a backend
+- Workspaces or a monorepo, until one of the triggers in [ADR 0007](adr/0007-single-app-repository.md) is real
 - Heavy UI kits or state libraries beyond the chosen stack
 
 Propose changes through an issue or a pull request.

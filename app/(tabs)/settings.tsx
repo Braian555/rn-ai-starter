@@ -12,7 +12,12 @@ export default function SettingsScreen() {
       <Text variant="title">{t('settings.title')}</Text>
       <ThemeSwitcher />
       <LanguageSwitcher />
-      <Button variant="secondary" title={t('settings.signOut')} onPress={() => void signOut()} />
+      <Button
+        testID="settings-sign-out"
+        variant="secondary"
+        title={t('settings.signOut')}
+        onPress={() => void signOut()}
+      />
     </Screen>
   );
 }

@@ -6,7 +6,8 @@ The project is organized **by feature**, with a small shared kernel and a thin r
 app/                         Expo Router (routes only)
   _layout.tsx                Providers (Query, theme, i18n) + auth gating
   (auth)/                    Unauthenticated screens (login)
-  (tabs)/                    Main app tabs (home, settings)
+  (tabs)/                    Main app tabs (home, posts, settings)
+  showcase.tsx               Public design system gallery, outside the auth guards
 src/
   features/<feature>/
     components/              Feature UI
@@ -31,12 +32,15 @@ flowchart TD
   subgraph routes["app/ (Expo Router, thin wrappers)"]
     root["_layout.tsx: providers + auth guards"]
     authGroup["(auth)/login"]
-    tabsGroup["(tabs)/index, settings"]
+    tabsGroup["(tabs)/index, posts, settings"]
+    showcaseRoute["showcase (public)"]
   end
   subgraph features["src/features/*  (public index.ts only)"]
     auth["auth"]
     home["home"]
+    posts["posts"]
     settings["settings"]
+    showcase["showcase"]
   end
   subgraph shared["src/shared/*"]
     ui["ui"]
@@ -134,6 +138,7 @@ Sign-out removes the token and sets `unauthenticated`; the guards route back to 
 | NativeWind 4 ([0004](adr/0004-nativewind-styling.md)) | Tokens, `dark:` variants, familiar classes | Pinned to Tailwind 3; a few inline styles remain |
 | Expo + Router ([0001](adr/0001-expo-and-expo-router.md)) | Typed file routes, EAS builds and OTA | Native modules need dev clients; SDK-gated versions |
 | Secure store for tokens ([0006](adr/0006-secure-store-for-tokens.md)) | OS keystore, one access point | Small values only; no web equivalent |
+| Single app, no monorepo ([0007](adr/0007-single-app-repository.md)) | One install, one lockfile, little config | `shared/ui` cannot be installed by other projects |
 | Mock auth | Runs with zero setup | Must be replaced before production |
 | Root guard returns `null` while loading | No flash of wrong screen (splash stays) | Nothing renders if `restore()` never settles |
 
