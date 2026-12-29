@@ -23,16 +23,16 @@ jobs:
       - if: env.HAS_EXPO_TOKEN != 'true'
         run: echo "::notice::EXPO_TOKEN is not set, skipping the EAS build (docs/deployment.md)."
       - if: env.HAS_EXPO_TOKEN == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
       - if: env.HAS_EXPO_TOKEN == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - if: env.HAS_EXPO_TOKEN == 'true'
-        uses: expo/expo-github-action@v8
+        uses: expo/expo-github-action@v9
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
