@@ -37,7 +37,7 @@ AI agents write better code when the repo tells them how. This starter pairs a p
 
 | Topic | Where to find it |
 | ----- | ---------------- |
-| Architecture | [`docs/architecture.md`](docs/architecture.md), [`src/features/`](src/features), [`src/shared/`](src/shared). Boundaries are a convention, not yet enforced by lint |
+| Architecture | [`docs/architecture.md`](docs/architecture.md), [`src/features/`](src/features), [`src/shared/`](src/shared). Boundaries are enforced by lint in [`eslint.config.js`](eslint.config.js) |
 | Documented decisions | [`docs/adr/`](docs/adr/README.md) |
 | Unit and component tests | [`src/features/auth/__tests__/`](src/features/auth/__tests__), [`src/shared/lib/__tests__/`](src/shared/lib/__tests__), [`jest.config.js`](jest.config.js) |
 | End-to-end test (run manually) | [`.maestro/login.yaml`](.maestro/login.yaml), a login flow that CI does not run |
@@ -61,7 +61,7 @@ AI agents write better code when the repo tells them how. This starter pairs a p
 ## Features
 
 - Expo Router, TypeScript `strict`, New Architecture, `@/` path alias
-- Feature-based architecture with documented boundaries (lint enforcement is on the [roadmap](docs/ROADMAP.md))
+- Feature-based architecture with import boundaries enforced by ESLint
 - TanStack Query, Zustand, NativeWind, react-i18next, react-hook-form + zod
 - Example auth (mock, backend-agnostic), light/dark theme, login/home/settings screens
 - Quality: ESLint + Prettier, Jest + RNTL, a Maestro login flow (manual), Husky + commitlint, GitHub Actions
@@ -95,7 +95,7 @@ Press `i` for iOS simulator, `a` for Android, or scan the QR code with Expo Go.
 | `npm run typecheck` | TypeScript, no emit                   |
 | `npm run test`      | Jest + React Native Testing Library   |
 | `npm run e2e`       | Maestro flows (manual, see below)     |
-| `npm run check`     | lint + typecheck + test               |
+| `npm run check`     | lint + format check + typecheck + test |
 
 ### End-to-end tests
 

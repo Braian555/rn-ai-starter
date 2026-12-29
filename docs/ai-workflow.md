@@ -31,7 +31,7 @@ flowchart LR
 2. **Implement** — the `implementer` agent (or the main agent) uses the matching skill (`new-feature`, `new-screen`, ...).
 3. **Test** — the `tester` agent adds tests and runs `npm run test`.
 4. **Review** — the `reviewer` agent inspects the diff against `AGENTS.md`.
-5. **Verify** — `npm run check` must pass (lint + typecheck + test).
+5. **Verify** — `npm run check` must pass (lint + format check + typecheck + test).
 6. **Commit** — Conventional Commits; a human approves and pushes.
 
 ## Skills

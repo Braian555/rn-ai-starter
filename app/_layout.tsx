@@ -13,6 +13,9 @@ import { queryClient } from '@/shared/lib/query-client';
 import { useThemeStore } from '@/shared/theme/theme-store';
 import { useTheme } from '@/shared/theme/use-theme';
 
+// Expo Router renders this when the layout or any screen below it throws.
+export { ErrorScreen as ErrorBoundary } from '@/shared/ui';
+
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {

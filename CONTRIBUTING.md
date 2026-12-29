@@ -21,7 +21,7 @@ Read [AGENTS.md](AGENTS.md) (conventions) and [docs/architecture.md](docs/archit
 4. Add or update tests and docs.
 5. Run the full check:
    ```bash
-   npm run check    # lint + typecheck + test
+   npm run check    # lint + format check + typecheck + test
    npm run test:coverage   # optional: enforces coverage thresholds (also run in CI)
    ```
 6. If you changed anything in `.agents/`, run `scripts/sync-ai-config`.

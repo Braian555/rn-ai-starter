@@ -7,6 +7,7 @@ Direction for the template. Items are intentions, not commitments. Scope stays s
 - Feature-based structure with `auth`, `home`, `settings` reference features
 - Expo SDK 58 / React Native 0.88 (New Architecture), Expo Router, TanStack Query, Zustand, NativeWind, i18n (en, pt)
 - Mock auth with tokens in `expo-secure-store`
+- Feature boundaries enforced by ESLint (`no-restricted-imports`)
 - AI tooling: `AGENTS.md`, skills, subagents, sync script
 - [ADRs](adr/README.md) and [architecture](architecture.md) docs
 
@@ -20,7 +21,6 @@ Direction for the template. Items are intentions, not commitments. Scope stays s
 
 ## Next
 
-- Lint rule enforcing feature boundaries (`no-restricted-imports`)
 - More Maestro flows for critical journeys
 - Optional example feature with a list/detail and real zod-validated API
 

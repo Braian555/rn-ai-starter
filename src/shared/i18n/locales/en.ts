@@ -1,5 +1,13 @@
 export const en = {
-  common: { appName: 'RN AI Starter', loading: 'Loading…' },
+  common: {
+    appName: 'RN AI Starter',
+    loading: 'Loading…',
+    error: {
+      title: 'Something went wrong',
+      body: 'An unexpected error occurred. Please try again.',
+      retry: 'Try again',
+    },
+  },
   auth: {
     title: 'Welcome back',
     subtitle: 'Sign in to continue',

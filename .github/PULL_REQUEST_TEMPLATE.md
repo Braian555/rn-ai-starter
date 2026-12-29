@@ -17,7 +17,7 @@
 ## Checklist
 
 - [ ] Follows the architecture and conventions in `AGENTS.md`
-- [ ] `npm run check` passes (lint, typecheck, test)
+- [ ] `npm run check` passes (lint, format check, typecheck, test)
 - [ ] Tests added or updated
 - [ ] Strings localized in all locales; dark mode verified
 - [ ] Docs updated (if needed); `scripts/sync-ai-config` run when `.agents/` changed

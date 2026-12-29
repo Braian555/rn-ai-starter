@@ -26,5 +26,5 @@ Chosen option: feature folders. Current features: `auth`, `home`, `settings`; ea
 
 - Good, because features can be added, moved or deleted as a unit (see [adding features](../adding-features.md)).
 - Good, because the dependency direction is simple (see [architecture](../architecture.md)).
-- Bad, because boundaries are enforced by convention and review, not by tooling; a lint rule such as `no-restricted-imports` could be added later.
+- Good, because ESLint enforces the boundaries with `no-restricted-imports`. Dynamic imports, `require()` and `jest.mock()` are not covered and still depend on review.
 - Bad, because small apps carry some folder overhead.

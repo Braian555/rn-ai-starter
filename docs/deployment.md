@@ -62,7 +62,7 @@ Rules:
 - lint, format check, typecheck and tests with coverage;
 - AI config sync check (`scripts/sync-ai-config --check`);
 - `expo-doctor`;
-- JavaScript export for Android and iOS (no native build, no web export).
+- JavaScript export for Android, iOS and web (no native build).
 
 Other workflows in `.github/workflows/` handle CodeQL, secret scanning, dependency review, PR title checks, labels, OpenSSF Scorecard and releases (release-please). Maestro e2e flows are **not** run in CI; run `npm run e2e` manually.
 

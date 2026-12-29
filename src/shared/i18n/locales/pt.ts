@@ -1,7 +1,15 @@
 import type { Translation } from './en';
 
 export const pt: Translation = {
-  common: { appName: 'RN AI Starter', loading: 'Carregando…' },
+  common: {
+    appName: 'RN AI Starter',
+    loading: 'Carregando…',
+    error: {
+      title: 'Algo deu errado',
+      body: 'Ocorreu um erro inesperado. Tente novamente.',
+      retry: 'Tentar novamente',
+    },
+  },
   auth: {
     title: 'Bem-vindo de volta',
     subtitle: 'Entre para continuar',

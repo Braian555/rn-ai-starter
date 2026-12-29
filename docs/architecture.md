@@ -57,7 +57,7 @@ flowchart TD
 3. `shared/*` never imports features or `app/`.
 4. Use the `@/` alias for all cross-folder imports.
 
-These rules are enforced by convention and code review (see [ADR 0002](adr/0002-feature-based-structure.md)), not by a lint rule.
+ESLint enforces the feature and shared boundaries with `no-restricted-imports` in `eslint.config.js` (see [ADR 0002](adr/0002-feature-based-structure.md)). It checks static `import`/`export ... from` only: `require()`, `import()` and `jest.mock()` still depend on code review.
 
 ## Data flow
 
@@ -121,14 +121,15 @@ Sign-out removes the token and sets `unauthenticated`; the guards route back to 
 | i18n       | `react-i18next`, locale files (`en.ts`, `pt.ts`) in `shared/i18n/locales`, namespaced keys per feature    |
 | Auth       | Mock, API-agnostic implementation in `features/auth/api`; swap for Supabase/Firebase  |
 | Navigation | Expo Router typed routes; auth gating in root `_layout`                               |
-| Config     | `EXPO_PUBLIC_*` env vars read through `shared/config` only                            |
+| Config     | `EXPO_PUBLIC_*` env vars read through `shared/config` only, validated with zod        |
+| Errors     | Root `ErrorBoundary` (`shared/ui/error-screen.tsx`) with a retry button               |
 | Testing    | Jest + RNTL co-located per feature; Maestro for end-to-end flows                      |
 
 ## Trade-offs
 
 | Decision | Benefit | Cost |
 | -------- | ------- | ---- |
-| Feature folders ([0002](adr/0002-feature-based-structure.md)) | Local changes, clear public surface | Boundaries rely on review; some folder overhead |
+| Feature folders ([0002](adr/0002-feature-based-structure.md)) | Local changes, clear public surface | Some folder overhead |
 | TanStack Query + Zustand ([0003](adr/0003-tanstack-query-and-zustand.md)) | No stale copies, small stores | Two mental models |
 | NativeWind 4 ([0004](adr/0004-nativewind-styling.md)) | Tokens, `dark:` variants, familiar classes | Pinned to Tailwind 3; a few inline styles remain |
 | Expo + Router ([0001](adr/0001-expo-and-expo-router.md)) | Typed file routes, EAS builds and OTA | Native modules need dev clients; SDK-gated versions |

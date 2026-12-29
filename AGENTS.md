@@ -29,7 +29,7 @@ Always use the npm scripts. Do not invent alternatives.
 | `npm run typecheck` | `tsc --noEmit`                                  |
 | `npm run test`      | Jest + RNTL                                     |
 | `npm run e2e`       | Maestro flows (needs a running simulator/build) |
-| `npm run check`     | lint + typecheck + test. **Run before finishing** |
+| `npm run check`     | lint + format check + typecheck + test. **Run before finishing** |
 | `scripts/sync-ai-config` | Re-sync AI adapters from `.agents/`        |
 
 ## Architecture
@@ -55,9 +55,9 @@ src/
 Rules of the layout:
 
 1. `app/` files are thin: import a screen/component from a feature and render it. No business logic, no data fetching.
-2. A feature may import from `src/shared/*` and its own folder. **A feature must not import from another feature's internals.** Cross-feature needs go through `src/shared/` or a feature's public `index.ts`.
+2. A feature may import from `src/shared/*` and its own folder. **A feature must not import from another feature's internals.** Cross-feature needs go through `src/shared/` or a feature's public `index.ts`. ESLint enforces rules 2 and 3 (`no-restricted-imports`).
 3. `src/shared/*` must never import from `src/features/*`.
-4. Use the `@/` path alias (`@/features/auth/...`, `@/shared/ui/...`). No deep relative paths (`../../..`).
+4. Use the `@/` path alias (`@/features/auth`, `@/shared/ui/...`) across folders, and relative paths inside the same feature. No deep relative paths (`../../..`).
 5. Each feature exposes a small public surface via `src/features/<feature>/index.ts`.
 
 ## Conventions
