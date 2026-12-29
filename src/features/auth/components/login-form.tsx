@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import { Button, Text, TextField } from '@/shared/ui';
+import { Button, ErrorText, Text, TextField } from '@/shared/ui';
 
 import { useLogin } from '../hooks/use-login';
 import { loginSchema, type LoginValues } from '../schemas';
@@ -24,6 +24,7 @@ export function LoginForm() {
         name="email"
         render={({ field, fieldState }) => (
           <TextField
+            ref={field.ref}
             testID="login-email"
             label={t('auth.email')}
             autoCapitalize="none"
@@ -41,6 +42,7 @@ export function LoginForm() {
         name="password"
         render={({ field, fieldState }) => (
           <TextField
+            ref={field.ref}
             testID="login-password"
             label={t('auth.password')}
             secureTextEntry
@@ -51,7 +53,7 @@ export function LoginForm() {
           />
         )}
       />
-      {login.isError ? <Text className="text-red-500">{t('auth.errors.generic')}</Text> : null}
+      {login.isError ? <ErrorText>{t('auth.errors.generic')}</ErrorText> : null}
       <Button
         testID="login-submit"
         title={t('auth.submit')}

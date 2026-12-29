@@ -5,11 +5,7 @@ module.exports = {
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
-      colors: {
-        primary: '#208AEF',
-        surface: { DEFAULT: '#FFFFFF', dark: '#111827' },
-        muted: { DEFAULT: '#6B7280', dark: '#9CA3AF' },
-      },
+      colors: require('./src/shared/theme/colors'),
     },
   },
   plugins: [],

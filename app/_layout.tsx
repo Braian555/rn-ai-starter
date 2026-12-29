@@ -1,5 +1,4 @@
 import '@/shared/theme/global.css';
-import '@/shared/i18n';
 
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
@@ -9,7 +8,9 @@ import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useAuthStore } from '@/features/auth';
+import { restoreLanguage } from '@/shared/i18n';
 import { queryClient } from '@/shared/lib/query-client';
+import { useThemeStore } from '@/shared/theme/theme-store';
 import { useTheme } from '@/shared/theme/use-theme';
 
 void SplashScreen.preventAutoHideAsync();
@@ -17,7 +18,14 @@ void SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const status = useAuthStore((s) => s.status);
   const restore = useAuthStore((s) => s.restore);
+  const restoreTheme = useThemeStore((s) => s.restore);
   const { isDark } = useTheme();
+
+  // Runs while the splash screen is still up, so the saved theme and language never flash.
+  useEffect(() => {
+    restoreTheme();
+    restoreLanguage();
+  }, [restoreTheme]);
 
   useEffect(() => {
     void restore();

@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { SUPPORTED_LANGUAGES } from '@/shared/i18n';
+import { setLanguage, SUPPORTED_LANGUAGES } from '@/shared/i18n';
 import { Button, Text } from '@/shared/ui';
 
 export function LanguageSwitcher() {
@@ -15,8 +15,9 @@ export function LanguageSwitcher() {
             key={lang}
             className="flex-1"
             variant={i18n.language === lang ? 'primary' : 'secondary'}
+            aria-selected={i18n.language === lang}
             title={lang.toUpperCase()}
-            onPress={() => void i18n.changeLanguage(lang)}
+            onPress={() => setLanguage(lang)}
           />
         ))}
       </View>
