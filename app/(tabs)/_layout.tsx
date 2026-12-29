@@ -1,17 +1,21 @@
 import { Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { useTheme } from '@/shared/theme/use-theme';
+import colors from '@/shared/theme/colors';
+import { useThemeColor } from '@/shared/theme/use-theme-color';
 
 export default function TabsLayout() {
   const { t } = useTranslation();
-  const { isDark } = useTheme();
+  const activeColor = useThemeColor(colors.tint);
+  const inactiveColor = useThemeColor(colors.muted);
+  const backgroundColor = useThemeColor(colors.surface);
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#208AEF',
-        tabBarStyle: { backgroundColor: isDark ? '#111827' : '#FFFFFF' },
+        tabBarActiveTintColor: activeColor,
+        tabBarInactiveTintColor: inactiveColor,
+        tabBarStyle: { backgroundColor },
       }}
     >
       <Tabs.Screen name="index" options={{ title: t('home.title') }} />

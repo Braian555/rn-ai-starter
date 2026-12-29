@@ -19,6 +19,7 @@ export function ThemeSwitcher() {
             key={option}
             className="flex-1"
             variant={preference === option ? 'primary' : 'secondary'}
+            aria-selected={preference === option}
             title={t(`settings.themes.${option}`)}
             onPress={() => setPreference(option)}
           />

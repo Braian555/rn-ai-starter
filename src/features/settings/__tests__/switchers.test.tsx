@@ -11,6 +11,8 @@ describe('settings switchers', () => {
     await render(<ThemeSwitcher />);
     await fireEvent.press(screen.getByText('Dark'));
     expect(useThemeStore.getState().preference).toBe('dark');
+    expect(screen.getByRole('button', { name: 'Dark' })).toBeSelected();
+    expect(screen.getByRole('button', { name: 'Light' })).not.toBeSelected();
   });
 
   it('changes the language', async () => {
