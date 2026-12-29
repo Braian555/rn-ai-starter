@@ -37,7 +37,8 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "updates": {
       "url": "https://u.expo.dev/00000000-0000-0000-0000-000000000000"

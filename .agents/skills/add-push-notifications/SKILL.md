@@ -8,7 +8,7 @@ description: Add push notifications with expo-notifications (permissions, token 
 Adds a dependency (`expo-notifications`); confirm with the user first. Push needs a development build and a physical device (not Expo Go, not simulators for remote push).
 
 ## Steps
-1. `npx expo install expo-notifications` (`expo-device` and `expo-constants` are already installed). Add `"expo-notifications"` to `plugins` in `app.json`; set the Android icon/color there if needed.
+1. `npx expo install expo-notifications expo-device` (`expo-constants` is already installed). Add `"expo-notifications"` to `plugins` in `app.json`; set the Android icon/color there if needed.
 2. Create the feature `src/features/notifications/` (use the `new-feature` skill): `api/`, `hooks/`, `store/`, `__tests__/`, public `index.ts`.
 3. Handler, set once at startup (e.g. `src/features/notifications/setup.ts`, called from the root layout): `Notifications.setNotificationHandler` returning `shouldShowBanner`/`shouldShowList`/`shouldPlaySound` as appropriate.
 4. Hook `useRegisterPushToken`:
