@@ -1,10 +1,9 @@
 name: EAS Preview (optional)
 
-# Requires the EXPO_TOKEN repository secret. Trigger manually or by adding the `preview` label.
+# Manual only: a `labeled` trigger cannot be filtered by label name, so every label starts a run.
+# Without the EXPO_TOKEN repository secret, the build steps are skipped and the run passes.
 on:
   workflow_dispatch:
-  pull_request:
-    types: [labeled]
 
 concurrency:
   group: eas-preview-${{ github.ref }}
@@ -15,20 +14,29 @@ permissions:
 
 jobs:
   preview:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'preview'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # The `secrets` context is not available in `if`, so expose only whether the token exists.
+      HAS_EXPO_TOKEN: ${{ secrets.EXPO_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - if: env.HAS_EXPO_TOKEN != 'true'
+        run: echo "::notice::EXPO_TOKEN is not set, skipping the EAS build (docs/deployment.md)."
+      - if: env.HAS_EXPO_TOKEN == 'true'
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - if: env.HAS_EXPO_TOKEN == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
-      - uses: expo/expo-github-action@v8
+      - if: env.HAS_EXPO_TOKEN == 'true'
+        uses: expo/expo-github-action@v8
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
-      - run: npm ci
-      - run: eas build --platform all --profile preview --non-interactive --no-wait
+      - if: env.HAS_EXPO_TOKEN == 'true'
+        run: npm ci
+      - if: env.HAS_EXPO_TOKEN == 'true'
+        run: eas build --platform all --profile preview --non-interactive --no-wait
