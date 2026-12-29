@@ -4,6 +4,23 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 From the next release on, this file is maintained automatically by [release-please](https://github.com/googleapis/release-please) from Conventional Commits.
 
+## [0.2.0](https://github.com/Braian555/rn-ai-starter/compare/rn-ai-starter-v0.1.0...rn-ai-starter-v0.2.0) (2026-12-29)
+
+
+### Features
+
+* add posts example feature backed by a public API ([3e8ecaf](https://github.com/Braian555/rn-ai-starter/commit/3e8ecaf95deaeb86900fe649b6cc8e68e40ca2d8))
+* add public design system showcase and GitHub Pages deploy ([1abf8c1](https://github.com/Braian555/rn-ai-starter/commit/1abf8c17f3d88a9485c36266362eaab96fe8fe36))
+* add push notifications and deep link skills ([49a0223](https://github.com/Braian555/rn-ai-starter/commit/49a0223d695f0c70cd0d213509920fa8fbf6c821))
+* add setup-app script and align app version with release-please ([deae8d2](https://github.com/Braian555/rn-ai-starter/commit/deae8d20831709f18a77c363bb4874ca346a7e7e))
+* initial release of rn-ai-starter ([1172384](https://github.com/Braian555/rn-ai-starter/commit/1172384e9b8b0d7548ec4e042a9cd8d503217bf4))
+* strengthen design system tokens, contrast, accessibility and preferences storage ([79206ca](https://github.com/Braian555/rn-ai-starter/commit/79206ca25385cefab1e5c6a54dade6a7f51ebfb9))
+
+
+### Bug Fixes
+
+* harden auth session restore, api client and web secure storage ([f08a453](https://github.com/Braian555/rn-ai-starter/commit/f08a45343549e7cfe42d846f457799ff60b7e7ec))
+
 ## [Unreleased]
 
 ### Added
