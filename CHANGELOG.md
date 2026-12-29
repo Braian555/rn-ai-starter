@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 From the next release on, this file is maintained automatically by [release-please](https://github.com/googleapis/release-please) from Conventional Commits.
 
-## [0.2.0](https://github.com/Braian555/rn-ai-starter/compare/rn-ai-starter-v0.1.0...rn-ai-starter-v0.2.0) (2026-12-29)
+## [0.2.0](https://github.com/Braian555/rn-ai-starter/compare/1172384e9b8b0d7548ec4e042a9cd8d503217bf4...rn-ai-starter-v0.2.0) (2026-12-29)
 
 
 ### Features
@@ -41,5 +41,5 @@ From the next release on, this file is maintained automatically by [release-plea
 - AI tooling: `AGENTS.md`, skills, subagents and sync script.
 - GitHub Actions CI, EAS preview workflow, Dependabot, issue and PR templates.
 
-[Unreleased]: https://github.com/Braian555/rn-ai-starter/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Braian555/rn-ai-starter/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Braian555/rn-ai-starter/compare/rn-ai-starter-v0.2.0...HEAD
+[0.1.0]: https://github.com/Braian555/rn-ai-starter/commit/1172384e9b8b0d7548ec4e042a9cd8d503217bf4
