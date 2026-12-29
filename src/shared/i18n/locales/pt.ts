@@ -24,6 +24,16 @@ export const pt: Translation = {
     },
   },
   home: { title: 'Início', greeting: 'Olá, {{name}}!', body: 'Seu app começa aqui.' },
+  posts: {
+    title: 'Posts',
+    empty: 'Nenhum post ainda.',
+    error: 'Não foi possível carregar os posts. Verifique sua conexão e tente novamente.',
+    detail: {
+      back: 'Voltar para os posts',
+      notFound: 'Este post não existe.',
+      error: 'Não foi possível carregar este post. Verifique sua conexão e tente novamente.',
+    },
+  },
   settings: {
     title: 'Configurações',
     theme: 'Tema',

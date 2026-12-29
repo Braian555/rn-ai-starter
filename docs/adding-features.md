@@ -93,6 +93,15 @@ Add tests in `src/features/habits/__tests__/` (component states, hook with a fre
 npm run check
 ```
 
+## Removing the example `posts` feature
+
+`src/features/posts` is a reference for a list/detail backed by a real public API (JSONPlaceholder). Nothing else imports it, so to remove it:
+
+1. Delete `src/features/posts/` and `app/(tabs)/posts/`.
+2. Delete the `posts` line in `app/(tabs)/_layout.tsx`.
+3. Delete the `posts` block in each file of `src/shared/i18n/locales/`.
+4. Run `npm run check`.
+
 ## Checklist
 
 - [ ] Public API exposed via `index.ts`; no imports from other features' internals

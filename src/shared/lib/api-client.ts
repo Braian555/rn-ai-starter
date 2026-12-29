@@ -32,11 +32,11 @@ function parseBody(text: string, status: number): unknown {
   }
 }
 
-async function request(path: string, init?: RequestInit): Promise<unknown> {
+async function request(url: string, init?: RequestInit): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    const response = await fetch(`${env.apiUrl}${path}`, {
+    const response = await fetch(url, {
       ...init,
       headers: { 'Content-Type': 'application/json', ...init?.headers },
       signal: controller.signal,
@@ -58,11 +58,19 @@ async function request(path: string, init?: RequestInit): Promise<unknown> {
 }
 
 /** Minimal fetch wrapper. Always validate the returned `unknown` with zod at the API boundary. */
-export const apiClient = {
-  get: (path: string) => request(path),
-  post: (path: string, body?: unknown) =>
-    request(path, { method: 'POST', body: body === undefined ? undefined : JSON.stringify(body) }),
-  put: (path: string, body?: unknown) =>
-    request(path, { method: 'PUT', body: body === undefined ? undefined : JSON.stringify(body) }),
-  delete: (path: string) => request(path, { method: 'DELETE' }),
-};
+export function createApiClient(baseUrl: string) {
+  const send = (method: string, path: string, body?: unknown) =>
+    request(`${baseUrl}${path}`, {
+      method,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  return {
+    get: (path: string) => request(`${baseUrl}${path}`),
+    post: (path: string, body?: unknown) => send('POST', path, body),
+    put: (path: string, body?: unknown) => send('PUT', path, body),
+    delete: (path: string) => request(`${baseUrl}${path}`, { method: 'DELETE' }),
+  };
+}
+
+/** Client for your own backend (`EXPO_PUBLIC_API_URL`). Third-party APIs get their own client. */
+export const apiClient = createApiClient(env.apiUrl);
