@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 
 import { fetchMe } from '../api/auth-api';
+import { ApiError } from '@/shared/lib/api-client';
+import { queryClient } from '@/shared/lib/query-client';
 import { secureStorage } from '@/shared/lib/secure-storage';
 
 export type User = { id: string; email: string; name: string };
@@ -17,6 +19,8 @@ type AuthState = {
   restore: () => Promise<void>;
 };
 
+const isInvalidToken = (error: unknown) => error instanceof ApiError && error.status === 401;
+
 export const useAuthStore = create<AuthState>((set) => ({
   status: 'loading',
   token: null,
@@ -28,16 +32,20 @@ export const useAuthStore = create<AuthState>((set) => ({
   signOut: async () => {
     await secureStorage.remove(TOKEN_KEY);
     set({ status: 'unauthenticated', token: null, user: null });
+    // Cached server data belongs to the user who just left.
+    queryClient.clear();
   },
   restore: async () => {
-    const token = await secureStorage.get(TOKEN_KEY);
-    if (!token) return set({ status: 'unauthenticated' });
     try {
-      const user = await fetchMe(token);
-      set({ status: 'authenticated', token, user });
-    } catch {
-      await secureStorage.remove(TOKEN_KEY);
-      set({ status: 'unauthenticated' });
+      const token = await secureStorage.get(TOKEN_KEY);
+      if (token) {
+        const user = await fetchMe(token);
+        return set({ status: 'authenticated', token, user });
+      }
+    } catch (error) {
+      // Keep the token on network or storage failures so the next launch can retry.
+      if (isInvalidToken(error)) await secureStorage.remove(TOKEN_KEY).catch(() => undefined);
     }
+    set({ status: 'unauthenticated', token: null, user: null });
   },
 }));

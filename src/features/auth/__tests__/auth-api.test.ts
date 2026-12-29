@@ -7,7 +7,19 @@ describe('auth api (mock)', () => {
     expect(session.token.startsWith('mock-token')).toBe(true);
   });
 
-  it('rejects an invalid token', async () => {
-    await expect(fetchMe('bogus')).rejects.toThrow('Invalid token');
+  it('returns the user who logged in', async () => {
+    const session = await login({ email: 'jane@example.com', password: 'secret1' });
+    await expect(fetchMe(session.token)).resolves.toEqual(session.user);
   });
+
+  it.each(['bogus', 'mock-token:', 'mock-token:not-an-email'])(
+    'rejects the invalid token "%s" with a 401',
+    async (token) => {
+      await expect(fetchMe(token)).rejects.toMatchObject({
+        name: 'ApiError',
+        message: 'Invalid token',
+        status: 401,
+      });
+    },
+  );
 });
