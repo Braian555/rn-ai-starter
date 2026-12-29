@@ -68,6 +68,29 @@ Other workflows in `.github/workflows/` handle CodeQL, secret scanning, dependen
 
 The optional [EAS preview workflow](../.github/workflows/eas-preview.yml) starts only when triggered manually or when a PR gets the `preview` label. It needs an EAS project and an `EXPO_TOKEN` repository secret (create the token in your Expo account settings, under access tokens).
 
+## Web demo (GitHub Pages)
+
+[`pages.yml`](../.github/workflows/pages.yml) publishes the web export, including the public `/showcase` gallery. It is off by default, so clones do not fail. To enable it:
+
+1. In **Settings > Pages**, set the source to **GitHub Actions**.
+2. In **Settings > Secrets and variables > Actions > Variables**, create `DEPLOY_WEB_DEMO` with the value `true`.
+3. Push to `main`, or run the workflow manually.
+
+How it works:
+
+- `PAGES_BASE_URL` (e.g. `/rn-ai-starter`) becomes `experiments.baseUrl` in `app.config.ts`. Only this workflow sets it; other builds are unaffected.
+- `web.output: "static"` writes one HTML file per route, so Pages serves `/showcase` from `showcase.html`.
+- `404.html` covers routes without their own file, such as `/posts/123`. Pages answers with status 404, but the app loads and resolves the URL.
+- `public/.nojekyll` is copied to the export, so Pages never ignores the `_expo/` folder.
+
+To test the same output locally, export it into a folder named after the subpath and serve the parent folder:
+
+```bash
+PAGES_BASE_URL=/rn-ai-starter npx expo export --platform web --output-dir dist/pages/rn-ai-starter
+cp dist/pages/rn-ai-starter/+not-found.html dist/pages/rn-ai-starter/404.html
+npx serve dist/pages   # open http://localhost:3000/rn-ai-starter/showcase
+```
+
 ## Release checklist
 
 - [ ] `npm run check` passes on `main`
