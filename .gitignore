@@ -49,3 +49,6 @@ yarn-error.*
 
 # Test coverage
 coverage/
+
+# Local AI plans
+.cursor/plans/

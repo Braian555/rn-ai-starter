@@ -1,0 +1,60 @@
+name: Web demo
+
+# Opt-in: runs only when the repository variable DEPLOY_WEB_DEMO is 'true' (docs/deployment.md).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: vars.DEPLOY_WEB_DEMO == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      - run: npx expo export --platform web
+        env:
+          # `/<repo>` on project sites, empty on user sites and custom domains.
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_path }}
+      # Pages serves 404.html for routes without their own HTML, such as /posts/123.
+      - run: cp dist/+not-found.html dist/404.html
+      - name: Check the files that Pages depends on
+        run: test -f dist/.nojekyll && test -f dist/404.html && test -f dist/showcase.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          include-hidden-files: true # keeps .nojekyll
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

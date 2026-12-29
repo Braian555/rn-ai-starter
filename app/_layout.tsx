@@ -51,6 +51,8 @@ export default function RootLayout() {
           <Stack.Protected guard={status === 'unauthenticated'}>
             <Stack.Screen name="(auth)" />
           </Stack.Protected>
+          {/* Public. Keep it last: a blocked route redirects to the first available screen. */}
+          <Stack.Screen name="showcase" />
         </Stack>
       </SafeAreaProvider>
     </QueryClientProvider>

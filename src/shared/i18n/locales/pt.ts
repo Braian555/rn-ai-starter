@@ -41,4 +41,32 @@ export const pt: Translation = {
     signOut: 'Sair',
     themes: { system: 'Sistema', light: 'Claro', dark: 'Escuro' },
   },
+  showcase: {
+    title: 'Design system',
+    subtitle: 'Todos os componentes compartilhados e tokens de cor, no tema atual.',
+    theme: { title: 'Tema', useLight: 'Usar tema claro', useDark: 'Usar tema escuro' },
+    colors: { title: 'Cores' },
+    text: {
+      title: 'Texto',
+      heading: 'Texto de título',
+      body: 'Texto de corpo',
+      muted: 'Texto secundário',
+      danger: 'Texto de erro',
+    },
+    button: {
+      title: 'Botão',
+      primary: 'Primário',
+      secondary: 'Secundário',
+      disabled: 'Desabilitado',
+      loading: 'Carregando',
+    },
+    textField: {
+      title: 'Campo de texto',
+      label: 'Nome',
+      placeholder: 'Digite seu nome',
+      invalidLabel: 'Nome com erro',
+      error: 'Informe seu nome',
+    },
+    card: { title: 'Card', heading: 'Título do card', body: 'Agrupa conteúdo relacionado.' },
+  },
 };
