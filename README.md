@@ -7,7 +7,6 @@ Clone it, open it in your favorite AI coding tool, and describe the app you want
 
 [![CI](https://github.com/Braian555/rn-ai-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/Braian555/rn-ai-starter/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Braian555/rn-ai-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/Braian555/rn-ai-starter/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Braian555/rn-ai-starter/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Braian555/rn-ai-starter)
 [![License](https://img.shields.io/github/license/Braian555/rn-ai-starter)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Braian555/rn-ai-starter)](https://github.com/Braian555/rn-ai-starter/releases)
 [![Expo](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo)](https://expo.dev)
@@ -138,7 +137,8 @@ npm run e2e           # in another terminal
 │   ├── _layout.tsx              # providers + auth gating
 │   ├── (auth)/login.tsx
 │   ├── (tabs)/                  # index, posts/, settings
-│   └── showcase.tsx             # public design system gallery
+│   ├── showcase.tsx             # public design system gallery
+│   └── +not-found.tsx           # localized 404 screen
 ├── src/
 │   ├── features/
 │   │   ├── auth/                # components, hooks, api (mock), store, schemas, __tests__
