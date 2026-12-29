@@ -1,0 +1,271 @@
+#!/usr/bin/env node
+/* eslint-disable no-console */
+/**
+ * setup-app — turn a fresh clone of the template into your own app.
+ *
+ * Replaces the template name, slug, scheme, bundle ID and GitHub owner across configs,
+ * i18n, Maestro flows, CODEOWNERS, docs and skills. Removes the placeholder EAS IDs so
+ * `eas init` can create real ones, then refreshes package-lock.json through npm.
+ *
+ * Usage:
+ *   node scripts/setup-app --name "My App" --bundle-id com.acme.myapp --owner acme [options]
+ *
+ * Required:
+ *   --name        Display name, e.g. "My App"
+ *   --bundle-id   iOS bundle identifier and Android package, e.g. com.acme.myapp
+ *   --owner       GitHub user or organization, e.g. acme
+ *
+ * Options:
+ *   --slug        Expo slug, npm package and GitHub repo name (default: from --name)
+ *   --scheme      Deep link scheme (default: slug without hyphens)
+ *   --dry-run     List the changes; write nothing and do not call npm
+ *   --help
+ *
+ * Run it once, right after cloning. No dependencies; Node >= 22.
+ */
+'use strict';
+
+const { spawnSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { parseArgs } = require('node:util');
+
+const ROOT = path.resolve(__dirname, '..');
+const TEMPLATE = {
+  name: 'RN AI Starter',
+  slug: 'rn-ai-starter',
+  scheme: 'rnaistarter',
+  bundleId: 'com.example.rnaistarter',
+};
+const EMPTY_EAS_ID = '00000000-0000-0000-0000-000000000000';
+const CODEOWNERS = '.github/CODEOWNERS';
+// Without --ignore-scripts npm runs `prepare` (husky), which is not installed in a fresh clone.
+const LOCK_ARGS = ['install', '--package-lock-only', '--ignore-scripts'];
+const LOCK_COMMAND = `npm ${LOCK_ARGS.join(' ')}`;
+
+const SKIPPED_DIRS = new Set([
+  '.git',
+  '.expo',
+  '.cursor/plans',
+  'android',
+  'coverage',
+  'dist',
+  'ios',
+  'node_modules',
+]);
+const SKIPPED_FILES = new Set(['package-lock.json']);
+const TEXT_FILE = /\.(?:md|mdc|json|ya?ml|[jt]sx?)$/;
+
+function fail(message) {
+  console.error(`✗ ${message}`);
+  process.exit(1);
+}
+
+const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function parseOptions() {
+  let values;
+  try {
+    ({ values } = parseArgs({
+      options: {
+        name: { type: 'string' },
+        slug: { type: 'string' },
+        scheme: { type: 'string' },
+        'bundle-id': { type: 'string' },
+        owner: { type: 'string' },
+        'dry-run': { type: 'boolean', default: false },
+        help: { type: 'boolean', short: 'h', default: false },
+      },
+    }));
+  } catch (error) {
+    fail(`${error.message}\n  Run with --help to see the usage.`);
+  }
+
+  if (values.help) {
+    const header = fs.readFileSync(__filename, 'utf8').split('/**\n')[1].split('\n */')[0];
+    console.log(header.replace(/^ \* ?/gm, ''));
+    process.exit(0);
+  }
+
+  const name = (values.name ?? '').trim();
+  const slug =
+    values.slug ??
+    name
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f']/g, '') // accents and apostrophes
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+  return {
+    dryRun: values['dry-run'],
+    app: {
+      name,
+      slug,
+      scheme: values.scheme ?? slug.replace(/-/g, ''),
+      bundleId: values['bundle-id'] ?? '',
+      owner: (values.owner ?? '').replace(/^@/, ''),
+    },
+  };
+}
+
+function validate({ name, slug, scheme, bundleId, owner }) {
+  const errors = [];
+  // The name is written to JSON and TypeScript string literals, so keep it to plain text.
+  if (!/^[^\p{C}"\\{}<>]{1,50}$/u.test(name)) {
+    errors.push('--name is required: up to 50 characters, without " \\ { } < >');
+  }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    errors.push(`--slug "${slug}" must be lowercase letters, numbers and single hyphens`);
+  }
+  if (!/^[a-z][a-z0-9+.-]*$/.test(scheme)) {
+    errors.push(`--scheme "${scheme}" must start with a lowercase letter, e.g. myapp`);
+  }
+  // Only characters accepted by both iOS and Android.
+  if (!/^[a-zA-Z][a-zA-Z0-9]*(?:\.[a-zA-Z][a-zA-Z0-9]*)+$/.test(bundleId)) {
+    errors.push(
+      '--bundle-id is required: letters and numbers separated by dots, e.g. com.acme.myapp',
+    );
+  } else if (bundleId.startsWith('com.example.')) {
+    errors.push('--bundle-id cannot use com.example: the stores reject it');
+  }
+  if (!/^[a-zA-Z0-9](?:-?[a-zA-Z0-9]){0,38}$/.test(owner)) {
+    errors.push('--owner is required: a GitHub user or organization, e.g. acme');
+  }
+  if (errors.length > 0) fail(`${errors.join('\n✗ ')}\n  Run with --help to see the usage.`);
+}
+
+function listTextFiles(dir = '') {
+  const files = [];
+  // Symlinks (the .claude and .cursor mirrors) are neither files nor directories here.
+  for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+    const file = path.posix.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (!SKIPPED_DIRS.has(file)) files.push(...listTextFiles(file));
+    } else if (entry.isFile() && !SKIPPED_FILES.has(file)) {
+      if (TEXT_FILE.test(entry.name) || file === CODEOWNERS) files.push(file);
+    }
+  }
+  return files.sort();
+}
+
+function createReplacer(app, currentOwner) {
+  const nameLiteral = app.name.includes("'") ? `"${app.name}"` : `'${app.name}'`;
+  const replacements = new Map([
+    [TEMPLATE.bundleId, app.bundleId],
+    [`${currentOwner}/${TEMPLATE.slug}`, `${app.owner}/${app.slug}`],
+    [TEMPLATE.slug, app.slug],
+    [TEMPLATE.scheme, app.scheme],
+    [`'${TEMPLATE.name}'`, nameLiteral],
+    [TEMPLATE.name, app.name],
+  ]);
+  // One pass, so a new value that contains a template value is never replaced again.
+  const pattern = new RegExp([...replacements.keys()].map(escapeRegExp).join('|'), 'g');
+  const ownerMention = new RegExp(`@${escapeRegExp(currentOwner)}(?![\\w-])`, 'g');
+
+  return (file, text) => {
+    if (file === CODEOWNERS) return text.replace(ownerMention, () => `@${app.owner}`);
+    const source =
+      file === 'app.json'
+        ? text.replace(`"name": "${TEMPLATE.slug}"`, () => `"name": "${TEMPLATE.name}"`)
+        : text;
+    return source.replace(pattern, (match) => replacements.get(match));
+  };
+}
+
+function removeEmptyEasIds(text) {
+  const config = JSON.parse(text);
+  const { expo } = config;
+  const notes = [];
+
+  if (expo.updates?.url?.endsWith(EMPTY_EAS_ID)) {
+    delete expo.updates.url;
+    if (Object.keys(expo.updates).length === 0) delete expo.updates;
+    notes.push('remove placeholder updates.url');
+  }
+  if (expo.extra?.eas?.projectId === EMPTY_EAS_ID) {
+    delete expo.extra.eas.projectId;
+    if (Object.keys(expo.extra.eas).length === 0) delete expo.extra.eas;
+    if (Object.keys(expo.extra).length === 0) delete expo.extra;
+    notes.push('remove placeholder extra.eas.projectId');
+  }
+  return notes.length > 0
+    ? { text: `${JSON.stringify(config, null, 2)}\n`, notes }
+    : { text, notes };
+}
+
+function planChanges(app) {
+  const currentOwner = /^\*\s+@([\w-]+)/m.exec(read(CODEOWNERS))?.[1] ?? 'OWNER';
+  const replace = createReplacer(app, currentOwner);
+  const changes = [];
+
+  for (const file of listTextFiles()) {
+    const before = read(file);
+    const replaced = replace(file, before);
+    const { text: after, notes } =
+      file === 'app.json' ? removeEmptyEasIds(replaced) : { text: replaced, notes: [] };
+    if (after === before) continue;
+
+    const newLines = replaced.split('\n');
+    const lines = before
+      .split('\n')
+      .map((old, index) => ({ number: index + 1, old, new: newLines[index] }))
+      .filter((line) => line.old !== line.new);
+    changes.push({ file, after, lines, notes });
+  }
+  return changes;
+}
+
+function printChanges(changes) {
+  for (const { file, lines, notes } of changes) {
+    console.log(`\n${file}`);
+    for (const line of lines) {
+      console.log(`  ${line.number} - ${line.old.trim()}`);
+      console.log(`  ${line.number} + ${line.new.trim()}`);
+    }
+    for (const note of notes) console.log(`  * ${note}`);
+  }
+}
+
+function updateLockfile() {
+  console.log(`\n$ ${LOCK_COMMAND}`);
+  const result = spawnSync('npm', LOCK_ARGS, {
+    cwd: ROOT,
+    stdio: 'inherit',
+    shell: process.platform === 'win32', // npm is a .cmd file on Windows
+  });
+  if (result.error || result.status !== 0) {
+    fail(
+      'The app files were updated, but package-lock.json was not.\n' +
+        `  Fix the npm error above and run this in the project root:\n\n    ${LOCK_COMMAND}\n`,
+    );
+  }
+}
+
+const { app, dryRun } = parseOptions();
+validate(app);
+
+if (JSON.parse(read('app.json')).expo.slug !== TEMPLATE.slug) {
+  fail(
+    'This project was already set up: app.json no longer has the template slug.\n' +
+      `  If only package-lock.json is outdated, run: ${LOCK_COMMAND}`,
+  );
+}
+
+const changes = planChanges(app);
+printChanges(changes);
+
+if (dryRun) {
+  console.log(`\nDry run: ${changes.length} file(s) would change; nothing was written.`);
+  console.log(`Would run: ${LOCK_COMMAND}`);
+} else {
+  for (const { file, after } of changes) fs.writeFileSync(path.join(ROOT, file), after);
+  updateLockfile();
+  console.log(`\n✓ ${app.name} is ready: ${changes.length} file(s) and package-lock.json updated.
+
+Next steps:
+  1. npm install
+  2. Review the author in LICENSE and README.md (keep the original copyright notice).
+  3. When you need EAS: npx eas-cli init, then npx eas-cli update:configure.`);
+}
