@@ -25,7 +25,6 @@ Direction for the template. Items are intentions, not commitments. Scope stays s
 
 ## Next
 
-- Light and dark screenshots and the live demo link in the README
 - More Maestro flows for critical journeys
 
 ## Later

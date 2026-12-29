@@ -15,14 +15,12 @@ Clone it, open it in your favorite AI coding tool, and describe the app you want
 [![AGENTS.md](https://img.shields.io/badge/AGENTS.md-ready-8A2BE2)](AGENTS.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-<!-- Uncomment when the eight images exist in docs/assets/screenshots/.
-
 |       | Login | Posts | Settings | Design system |
 | ----- | ----- | ----- | -------- | ------------- |
 | Light | <img src="docs/assets/screenshots/login-light.png" width="180" alt="Login screen, light theme"> | <img src="docs/assets/screenshots/posts-light.png" width="180" alt="Posts list, light theme"> | <img src="docs/assets/screenshots/settings-light.png" width="180" alt="Settings screen, light theme"> | <img src="docs/assets/screenshots/showcase-light.png" width="180" alt="Design system gallery, light theme"> |
 | Dark  | <img src="docs/assets/screenshots/login-dark.png" width="180" alt="Login screen, dark theme"> | <img src="docs/assets/screenshots/posts-dark.png" width="180" alt="Posts list, dark theme"> | <img src="docs/assets/screenshots/settings-dark.png" width="180" alt="Settings screen, dark theme"> | <img src="docs/assets/screenshots/showcase-dark.png" width="180" alt="Design system gallery, dark theme"> |
 
--->
+**[Live demo: design system gallery](https://braian555.github.io/rn-ai-starter/showcase)**
 
 </div>
 
