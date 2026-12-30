@@ -2,8 +2,8 @@
 
 # rn-ai-starter
 
-**An Expo + React Native template built for AI-assisted development.**
-Clone it, open it in your favorite AI coding tool, and describe the app you want.
+**A production-minded Expo + React Native starter: lint-enforced feature boundaries, an accessible light and dark design system, typed and validated networking, and CI from day one.**
+Ready for AI coding agents too, held to the same rules as human contributors.
 
 [![CI](https://github.com/Braian555/rn-ai-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/Braian555/rn-ai-starter/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Braian555/rn-ai-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/Braian555/rn-ai-starter/actions/workflows/codeql.yml)
@@ -23,16 +23,15 @@ Clone it, open it in your favorite AI coding tool, and describe the app you want
 
 </div>
 
-## Why
-
-AI agents write better code when the repo tells them how. This starter pairs a production-minded Expo stack with a complete **AI layer**: one canonical `AGENTS.md`, adapters for every major tool, reusable skills, specialized subagents and ready-made prompts, so "one prompt and it starts building" actually works.
-
 ## Why this template
 
-- **Production-minded, not a toy:** strict TypeScript, documented feature boundaries, secure token storage on iOS and Android, a typed API client, tests, CI and release automation from day one.
+- **Architecture that holds:** feature-based modules whose boundaries are enforced by ESLint, not just documented. Shared code can never import from features.
+- **Accessible by default:** light and dark themes with WCAG AA contrast checked by automated tests, plus accessibility props on interactive primitives.
+- **Safe networking:** a typed API client with timeouts and typed errors (http, timeout, network, parse), and every response validated with Zod.
+- **Secure token storage:** `expo-secure-store` on iOS and Android, memory only on web (see [ADR 0006](docs/adr/0006-secure-store-for-tokens.md)).
 - **Decisions are documented:** every major choice has an [ADR](docs/adr/README.md), so you know why, not just what.
-- **AI-native:** one canonical `AGENTS.md`, adapters for every major tool, 11 skills and 4 subagents.
 - **Secure supply chain:** CodeQL, OpenSSF Scorecard, gitleaks, dependency review and Dependabot.
+- **Agent-ready with guardrails:** one canonical `AGENTS.md`, thin adapters per tool, 11 skills and 4 subagents (details below).
 - **Small on purpose:** advanced topics (offline-first, observability, push, deep links) are guides and skills, not forced dependencies.
 
 ## Where to look
@@ -166,13 +165,20 @@ npm run e2e           # in another terminal
 
 See [docs/architecture.md](docs/architecture.md).
 
-## Build with AI
+## Working with AI agents
 
-Open the project in Cursor, Claude Code, Copilot, Codex or Antigravity and try:
+AI agents follow the same rules as humans here, and the rules are enforced by tooling, not by trust:
+
+- **Boundaries:** cross-feature imports fail ESLint, whoever wrote the code.
+- **Definition of done:** `npm run check` (lint, format, typecheck, tests) must pass before any change is complete.
+- **No drift:** skills and subagents live once in `.agents/`, and CI runs `scripts/sync-ai-config --check` so tool adapters never fall out of sync.
+- **Separation of roles:** the `reviewer` subagent is read-only and reports Blocker / Should fix / Nit without editing code.
+
+Example prompt for Cursor, Claude Code, Copilot, Codex or Antigravity:
 
 ```text
-Build a habit tracker with login and push notifications.
-Use the planner agent first, then implement feature by feature following AGENTS.md.
+Add a habits feature with a list and detail screen.
+Use the planner agent first, then implement following AGENTS.md and run npm run check.
 ```
 
 More prompts: [docs/prompts.md](docs/prompts.md).
