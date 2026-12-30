@@ -78,7 +78,7 @@ Rules of the layout:
 - Server data → TanStack Query (`useQuery`/`useMutation`) with typed query-key factories in the feature's `api/`. Never copy server data into Zustand.
 - Client/UI state → Zustand slice in the feature's `store/`. Use selectors (`useStore(s => s.x)`) to avoid re-renders.
 - Validate every external response with zod at the API boundary.
-- Persist tokens only with `expo-secure-store`, never AsyncStorage.
+- Persist tokens only with `expo-secure-store` on native, never AsyncStorage. On web, tokens stay in memory only ([ADR 0006](docs/adr/0006-secure-store-for-tokens.md)).
 
 ### Navigation
 - Typed routes via Expo Router. Use `<Link>` / `router.push` with typed hrefs. Auth gating lives in the root `_layout` / `(auth)` group.
