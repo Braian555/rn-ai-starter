@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 From the next release on, this file is maintained automatically by [release-please](https://github.com/googleapis/release-please) from Conventional Commits.
 
+## [0.3.0](https://github.com/Braian555/rn-ai-starter/compare/rn-ai-starter-v0.2.0...rn-ai-starter-v0.3.0) (2026-12-30)
+
+
+### Features
+
+* add a localized not-found screen ([8fabd7b](https://github.com/Braian555/rn-ai-starter/commit/8fabd7bf87d6b64982ed03eb1e4cdf532fdee345))
+
+
+### Bug Fixes
+
+* limit the content width on large screens ([f58428c](https://github.com/Braian555/rn-ai-starter/commit/f58428c2283b80a0e4f0eac53a0db579de3dbde8))
+* polish tab icons, desktop width and not-found screen ([51d57c3](https://github.com/Braian555/rn-ai-starter/commit/51d57c33d926c01059cb2676097a447849a0f5e3))
+* use real icons in the tab bar ([22291c0](https://github.com/Braian555/rn-ai-starter/commit/22291c016c09a31c235a2e9fa1d63846bd0aebc4))
+
 ## [0.2.0](https://github.com/Braian555/rn-ai-starter/compare/1172384e9b8b0d7548ec4e042a9cd8d503217bf4...rn-ai-starter-v0.2.0) (2026-12-29)
 
 
